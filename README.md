@@ -51,7 +51,7 @@ Severity is inhibitor strength × substrate sensitivity (FDA definitions), raise
 ## How it uses Relate
 
 - **Mode:** single file (`data/medpath.rl`)
-- **Why this mode:** One committed file, `data/medpath.rl`, holds the whole graph, so judges can open it with `relate -d`, an agent can be served the same file over MCP, and nothing needs a server. The browser app loads the same graph into Relate's in-memory build from a seed exported from that file, because the WASM build cannot open a file directly.
+- **Why this mode:** MedPath's graph is a curated, read-mostly reference dataset (FDA and DDInter edges) that changes only when the data is rebuilt, so one portable file that ships with the code (data/medpath.rl) fits better than a directory to manage or an in-memory graph that disappears when the app stops. A person's own medicine list is the only private data, and it is written to a temporary in-memory Relate database in the browser and never saved, so the file holds what is shared and nothing personal is stored.
 - **What the graph models:** `Drug {id, name, synonyms, kind}` (kind: drug, food, supplement or exposure), `Enzyme`, `AtcClass` and `MedList`. Relationships: `SUBSTRATE_OF {sensitivity}`, `INHIBITS {strength}`, `INDUCES {strength}` (each with source and source URL), `INTERACTS_WITH {level}`, `IN_CLASS` and `TAKES`.
 
 **Why Relate at all.**

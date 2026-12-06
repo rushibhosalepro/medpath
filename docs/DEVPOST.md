@@ -23,7 +23,7 @@ Your medicines may be safe alone. Together, they may not be. MedPath finds the h
 | Public GitHub repo URL | https://github.com/rushibhosalepro/medpath |
 | Which Relate mode does your project use? | **Single file** |
 | Path to the persistent store in your repo | `data/medpath.rl` |
-| Why did you choose this mode? | One committed file, data/medpath.rl, holds the whole graph, so judges can open it with relate -d, an agent can be served the same file over MCP, and nothing needs a server. The browser app loads the same graph into Relate's in-memory build from a seed exported from that file, because the WASM build cannot open a file directly. |
+| Why did you choose this mode? | MedPath's graph is a curated, read-mostly reference dataset (FDA and DDInter edges) that changes only when the data is rebuilt, so one portable file that ships with the code (data/medpath.rl) fits better than a directory to manage or an in-memory graph that disappears when the app stops. A person's own medicine list is the only private data, and it is written to a temporary in-memory Relate database in the browser and never saved, so the file holds what is shared and nothing personal is stored. |
 | Confirm repo is public and Relate is running in your code | Tick the box. Relate runs in the browser (WebAssembly), in the Python build and tests, and over `relate serve --mcp`. |
 
 The "Why did you choose this mode?" text is the same sentence pair as "Why this mode" in the README, as the form asks.
