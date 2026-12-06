@@ -9,7 +9,7 @@ const WAYS = [
     icon: Database,
     title: "One file you can open",
     mode: "Mode: single file",
-    body: "The curated graph is committed as data/medpath.rl. Judges can inspect it with the Relate CLI, hand it to an agent, or rebuild it from the CSVs.",
+    body: "The curated graph is committed as data/medpath.rl. It is a curated reference dataset, so one portable file fits: open it with the Relate CLI, serve it to an agent, or rebuild it from the CSVs.",
     code: 'relate -d data/medpath.rl "MATCH (d:Drug) RETURN count(d)"',
   },
   {
