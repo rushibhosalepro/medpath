@@ -1,0 +1,11 @@
+node_modules
+.output
+.git
+.wrangler
+.tanstack
+.lovable
+.vinxi
+docs
+data/raw/ddinter
+tests/__pycache__
+*.log

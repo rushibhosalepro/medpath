@@ -85,6 +85,13 @@ node tests/mcp_smoke.mjs           # serve the store over MCP and call read_cyph
 
 You do not need to run any of this to use the app: the curated CSVs, the store and the seed are committed.
 
+## Deploy
+The app is a TanStack Start site. The Relate graph runs in the visitor's browser, so the server only serves files and needs no database, secrets or API keys. The `Dockerfile` builds a self-contained Node server (`NITRO_PRESET=node-server`) and listens on port 8080. On [Northflank](https://northflank.com), create a combined service from this repository, choose the Dockerfile build, and expose port 8080 publicly. Locally:
+```sh
+NITRO_PRESET=node-server bun run build
+PORT=3000 node .output/server/index.mjs
+```
+The default `bun run build` targets Cloudflare Workers (the Lovable setup).
 ## Where the data lives
 
 | Path | What |
