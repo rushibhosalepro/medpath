@@ -78,7 +78,6 @@ function Index() {
   const [analysisError, setAnalysisError] = useState("");
   const [mechanismEdges, setMechanismEdges] = useState<MechanismEdge[]>([]);
   const [layout, setLayout] = useState<GraphLayout | null>(null);
-  const [view, setView] = useState<"graph" | "answer">("graph");
   const [exampleName, setExampleName] = useState<string | null>(null);
   const ticket = useRef(0);
   const loadDemoRef = useRef<(ids: string[], name?: string) => Promise<void>>(async () => undefined);
@@ -365,62 +364,24 @@ function Index() {
             )}
           </section>
 
-          <section aria-labelledby="results-heading" aria-live="polite" className="min-w-0">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h2 id="results-heading" className="font-serif text-[24px] font-bold">
-              2. What MedPath found
+          <section aria-labelledby="results-heading" className="min-w-0">
+            <h2 id="results-heading" className="mb-3 font-serif text-[24px] font-bold">
+              2. The graph, and what MedPath found
             </h2>
-            <div role="tablist" aria-label="Result view" className="no-print inline-flex rounded-full border border-border bg-card p-1 text-sm font-semibold">
-              {(
-                [
-                  ["graph", "The graph"],
-                  ["answer", findings.length > 0 ? `Answer (${findings.length})` : "Answer"],
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={view === key}
-                  onClick={() => setView(key)}
-                  className={`rounded-full px-4 py-1.5 ${view === key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            </div>
-            {view === "graph" && findings.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setView("answer")}
-                className={`no-print mb-3 flex w-full items-center gap-3 rounded-[14px] border-l-[6px] px-4 py-3 text-left ${
-                  highTone ? "border-sev-high bg-sev-high-soft" : "border-sev-moderate bg-sev-moderate-soft"
-                }`}
-              >
-                <AlertTriangle className={`size-5 shrink-0 ${highTone ? "text-sev-high" : "text-sev-moderate"}`} aria-hidden />
-                <span className="flex-1 text-[15px]">
-                  <b>{verdict.eyebrow}:</b> {verdict.headline} <span className="text-muted-foreground">({findings.length} warnings)</span>
-                </span>
-                <span className="shrink-0 text-sm font-bold text-primary">See the answer &rsaquo;</span>
-              </button>
-            )}
-            {view === "graph" && (
-              <div className="no-print">
-                {layout && mechanismEdges.length > 0 ? (
-                  <FullGraph edges={mechanismEdges} layout={layout} listIds={meds.map((m) => m.id)} onToggle={toggleById} />
-                ) : (
-                  <p className="flex items-center gap-2 rounded-[14px] border border-border bg-card p-6 text-sm text-muted-foreground" role="status">
-                    <Loader2 className="size-4 animate-spin" aria-hidden /> Drawing the graph...
-                  </p>
-                )}
-                <p className="mt-2 text-sm text-muted-foreground">
-                  The graph MedPath reasons over, stored in Relate. Click any dot to add it to your list and its edges
-                  light up.
+            <div className="no-print">
+              {layout && mechanismEdges.length > 0 ? (
+                <FullGraph edges={mechanismEdges} layout={layout} listIds={meds.map((m) => m.id)} onToggle={toggleById} />
+              ) : (
+                <p className="flex items-center gap-2 rounded-[14px] border border-border bg-card p-6 text-sm text-muted-foreground" role="status">
+                  <Loader2 className="size-4 animate-spin" aria-hidden /> Drawing the graph...
                 </p>
-              </div>
-            )}
-            <div hidden={view === "graph"}>
+              )}
+              <p className="mt-2 text-sm text-muted-foreground">
+                The graph MedPath reasons over, stored in Relate. Click any dot to add it to your list and its edges
+                light up. The answer is right below.
+              </p>
+            </div>
+            <div aria-live="polite" className="mt-6">
             {meds.length < 2 && (
               <div className="rounded-[14px] border border-dashed border-border bg-card/60 p-8 text-center">
                 <p className="font-serif text-xl font-semibold">

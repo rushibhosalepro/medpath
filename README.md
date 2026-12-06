@@ -6,7 +6,7 @@
 
 ![What a judge sees on the first screen: the graph with an example list already highlighted, the verdict above it, and the search box on the left](docs/first-screen.png)
 
-Open the demo and the graph is already on screen, with a blood-thinner example loaded so its paths are lit. Nothing to scroll, type or click first. Press "See the answer" for the warnings.
+Open the demo and the graph is already on screen, with a blood-thinner example loaded so its paths are lit. Nothing to scroll, type or click first. The verdict and the warnings sit directly below the graph.
 
 ![The complete MedPath graph in Relate: 188 medicines, supplements and foods around the 7 liver enzymes that clear them, joined by 272 FDA and drug-label edges](docs/graph.png)
 
@@ -16,7 +16,7 @@ In the demo this graph is the first thing you see, and clicking a dot adds that 
 
 ![The same graph with a blood thinner list highlighted: warfarin, fluconazole, ciprofloxacin, metoprolol and paroxetine](docs/graph-warfarin.png)
 
-Then the answer, with the path behind every warning:
+Directly below the graph is the answer, with the path behind every warning:
 
 ![The answer view: a verdict, who is affected, and the warning path from fluconazole and ciprofloxacin through three enzymes to warfarin](docs/answer.png)
 
