@@ -1,0 +1,24 @@
+﻿MedPath data license
+====================
+
+The files in data/curated/ and public/seed.json, and the graph in data/medpath.rl, are derived data.
+
+* data/curated/direct_interactions.csv, and the INTERACTS_WITH edges built from it, are derived from DDInter
+  (https://ddinter.scbdd.com, Xiong et al., Nucleic Acids Research) and are licensed under
+  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+  (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+  Because of the ShareAlike term, the graph files that include these edges
+  (data/medpath.rl, public/seed.json) are distributed under the same license.
+  Non-commercial use only.
+
+* The enzyme substrate, inhibitor and inducer edges are a hand-curated transcription of examples published by the
+  U.S. Food and Drug Administration (a U.S. government work):
+  - https://www.fda.gov/drugs/drug-interactions-labeling/drug-development-and-drug-interactions-table-substrates-inhibitors-and-inducers
+  - https://www.fda.gov/drugs/drug-interactions-labeling/healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems
+  Each edge records its source URL. The curation is not endorsed by the FDA.
+
+* The ATC class names and codes follow the WHO ATC classification (https://www.whocc.no/atc_ddd_index/).
+
+The application code is licensed separately under Apache-2.0 (see LICENSE).
+
+This data is informational, is not medical advice, and may be incomplete or out of date.
