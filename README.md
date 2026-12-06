@@ -1,10 +1,12 @@
 # MedPath
 
-**Your medicines may be safe alone. Together, they may not be. MedPath finds the hidden path (one medicine blocks the liver enzyme that clears another) and shows it, running entirely in your browser on a Relate graph.**
+**Your medicines may be safe alone. Together, they may not be. MedPath finds the hidden liver-enzyme path between them, in your browser, on a Relate graph.**
 
-[**Live demo**](https://p01--medpath-deploy--mzztlpyxqjgs.code.run/) · [Complete graph](https://p01--medpath-deploy--mzztlpyxqjgs.code.run/graph) · Topics: `relate`, `relate-neo4j-hackathon` · Entry for the Relate by Neo4j hackathon
+[**Live demo**](https://p01--medpath-deploy--mzztlpyxqjgs.code.run/) · [**Demo video (1:50)**](https://youtu.be/bJmsUGRXGTM) · [Complete graph](https://p01--medpath-deploy--mzztlpyxqjgs.code.run/graph) · Topics: `relate`, `relate-neo4j-hackathon` · Entry for the Relate by Neo4j hackathon
 
 > **Informational only, not medical advice.** No warning does not mean a combination is safe. Ask your pharmacist or doctor.
+
+[![MedPath demo video: the hidden path from clarithromycin through CYP3A4 to simvastatin, and the blocked escape route for warfarin](https://img.youtube.com/vi/bJmsUGRXGTM/maxresdefault.jpg)](https://youtu.be/bJmsUGRXGTM)
 
 ![The first screen of the demo: the graph with an example list lit up, the verdict above it and the search box on the left](docs/first-screen.png)
 
@@ -48,16 +50,16 @@ Severity is inhibitor strength × substrate sensitivity (FDA definitions), raise
 
 ## How it uses Relate
 
-- **Mode: single file.** The whole curated graph is one committed file, `data/medpath.rl`.
-- **Why this mode.** One file is easy to commit, inspect with `relate -d data/medpath.rl`, and hand to an agent over MCP. Judges can open it without installing a server.
+- **Mode:** single file (`data/medpath.rl`)
+- **Why this mode:** One committed file, `data/medpath.rl`, holds the whole graph, so judges can open it with `relate -d`, an agent can be served the same file over MCP, and nothing needs a server. The browser app loads the same graph into Relate's in-memory build from a seed exported from that file, because the WASM build cannot open a file directly.
+- **What the graph models:** `Drug {id, name, synonyms, kind}` (kind: drug, food, supplement or exposure), `Enzyme`, `AtcClass` and `MedList`. Relationships: `SUBSTRATE_OF {sensitivity}`, `INHIBITS {strength}`, `INDUCES {strength}` (each with source and source URL), `INTERACTS_WITH {level}`, `IN_CLASS` and `TAKES`.
+
 **Why Relate at all.**
 
 - **Embedded.** Relate runs inside the page (WebAssembly), so there is no database server and no API key, and a medicine list never leaves the device. For health data that is the point, not a convenience.
 - **The question is a path.** The hidden interaction is a two-hop path (drug, enzyme, drug) and the blocked escape route is a set check over paths. Both are short Cypher queries, and each warning can show the query that produced it.
 - **One file.** The committed `data/medpath.rl` can be opened, queried and served to an agent by anyone, with the same graph used by the app, the tests and MCP.
 - **Agent-ready.** `relate serve --mcp` gives an AI agent the same explainable paths, with errors and limits meant for agents.
-
-- **What the graph models.** `Drug {id, name, synonyms, kind}` (kind: drug, food, supplement or exposure), `Enzyme`, `AtcClass` and `MedList`. Relationships: `SUBSTRATE_OF {sensitivity}`, `INHIBITS {strength}`, `INDUCES {strength}` (each with source and source URL), `INTERACTS_WITH {level}`, `IN_CLASS` and `TAKES`.
 
 Relate does the reasoning, not just the storage. Every warning is a path that a Cypher query returns, and the app only collects the list and presents the result. The same queries (`queries/*.cypher`) run in the browser, in the Python tests and over MCP.
 

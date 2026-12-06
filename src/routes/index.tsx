@@ -18,13 +18,12 @@ export const Route = createFileRoute("/")({
       { title: "MedPath: find the hidden path between your medicines" },
       {
         name: "description",
-        content:
-          "Your medicines may be safe alone. Together, they may not be. MedPath traces the liver-enzyme path between them and shows it, running entirely in your browser.",
+        content: "Your medicines may be safe alone. Together, they may not be. MedPath finds the hidden liver-enzyme path between them, in your browser, on a Relate graph.",
       },
       { property: "og:title", content: "MedPath: find the hidden path between your medicines" },
       {
         property: "og:description",
-        content: "Drug A blocks the liver enzyme that clears Drug B. See the path, the sources and the Cypher behind it.",
+        content: "Your medicines may be safe alone. Together, they may not be. MedPath finds the hidden liver-enzyme path between them, in your browser, on a Relate graph.",
       },
     ],
   }),

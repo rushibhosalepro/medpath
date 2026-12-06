@@ -37,3 +37,11 @@ data/raw/ddinter/
 __pycache__/
 # Built by scripts/compress-wasm.mjs
 src/generated/
+
+# Demo video: raw 4K clips + render intermediates stay local (too big for git).
+# Upload docs/video/MedPath-demo.mp4 to YouTube (unlisted) and link it instead.
+docs/video-shots/
+docs/video/MedPath-demo.mp4
+video/inter/
+video/public/
+video/out/

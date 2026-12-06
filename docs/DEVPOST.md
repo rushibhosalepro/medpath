@@ -5,14 +5,66 @@ Copy each block into the matching Devpost field. Numbers come from `eval/results
 ## Project name
 MedPath
 
-## Tagline (under 200 characters)
-MedPath finds the hidden liver-enzyme path between your medicines: when one blocks the enzyme that clears another. A Relate graph in your browser, with no server or API key.
+## Tagline (under 200 characters, same as the README one-line pitch)
+Your medicines may be safe alone. Together, they may not be. MedPath finds the hidden liver-enzyme path between them, in your browser, on a Relate graph.
 
 ## Try it out
 - Live demo: https://p01--medpath-deploy--mzztlpyxqjgs.code.run/
 - Complete graph page: https://p01--medpath-deploy--mzztlpyxqjgs.code.run/graph
 - Code and persistent Relate store: https://github.com/rushibhosalepro/medpath (topics `relate`, `relate-neo4j-hackathon`; the store is `data/medpath.rl`)
-- Demo video: _add the link here once it is recorded_
+- Demo video: https://youtu.be/bJmsUGRXGTM
+
+---
+
+## Devpost "Additional info" form (copy these exact answers)
+
+| Field | Answer |
+|---|---|
+| Public GitHub repo URL | https://github.com/rushibhosalepro/medpath |
+| Which Relate mode does your project use? | **Single file** |
+| Path to the persistent store in your repo | `data/medpath.rl` |
+| Why did you choose this mode? | One committed file, data/medpath.rl, holds the whole graph, so judges can open it with relate -d, an agent can be served the same file over MCP, and nothing needs a server. The browser app loads the same graph into Relate's in-memory build from a seed exported from that file, because the WASM build cannot open a file directly. |
+| Confirm repo is public and Relate is running in your code | Tick the box. Relate runs in the browser (WebAssembly), in the Python build and tests, and over `relate serve --mcp`. |
+
+The "Why did you choose this mode?" text is the same sentence pair as "Why this mode" in the README, as the form asks.
+
+## YouTube upload
+
+**Video:** https://youtu.be/bJmsUGRXGTM (1:50, unlisted is fine)
+
+**Title** (under 100 characters):
+```
+MedPath: find the hidden liver-enzyme path between your medicines (Relate by Neo4j hackathon)
+```
+
+**Description:**
+```
+Your medicines may be safe alone. Together, they may not be. MedPath finds the hidden liver-enzyme path between them, in your browser, on a Relate graph.
+
+MedPath is an entry for the Relate by Neo4j hackathon. Each medicine can pass a pairwise check and still be risky together, because one medicine can block the liver enzyme that clears another. A table of pairs cannot show that path. A graph can. MedPath builds the graph, finds the path, and shows the exact Cypher that found it. It also finds the blocked escape route: when several medicines together close every way a drug leaves the body.
+
+Chapters
+0:00 The problem
+0:10 The hidden path in one picture
+0:22 Demo: the blocked escape route, and adding your own medicines
+0:45 The complete graph, read from Relate
+0:58 Querying the Relate store
+1:10 Why we chose Relate
+1:27 An AI agent over Relate's MCP server
+1:38 Results and close
+
+How it uses Relate: single file store (data/medpath.rl), the WebAssembly build in the browser so a medicine list never leaves the device, Cypher for the multi-hop rules, and relate serve --mcp for agents.
+
+Live demo: https://p01--medpath-deploy--mzztlpyxqjgs.code.run/
+Code and Relate store: https://github.com/rushibhosalepro/medpath
+Data: FDA table of CYP substrates, inhibitors and inducers; NLM RxNav; DailyMed drug labels; DDInter (CC BY-NC-SA 4.0).
+
+Informational only, not medical advice. No warning does not mean a combination is safe. Ask your pharmacist or doctor.
+
+#relate #neo4j #graphdatabase #hackathon #healthtech
+```
+
+Chapter times come from the segment lengths in the video project (`video/src/timing.ts`). Check them once in the YouTube player and adjust by a second if a chapter starts a beat early. YouTube needs each chapter to be at least 10 seconds, so "add your own" is folded into the demo chapter.
 
 ---
 
@@ -34,7 +86,7 @@ You add what is in the medicine cabinet, by generic or brand name. MedPath draws
 Medicines, supplements and foods are nodes. Liver enzymes are nodes. Three relationships join them: a medicine **blocks** an enzyme, **speeds up** an enzyme, or **is cleared by** an enzyme. Every edge carries its strength and a link to its source. Two items on a person's list are linked when a path joins them through an enzyme. The store also keeps 5,538 drug pairs that DDInter lists directly, and ATC drug classes for the alternatives.
 
 ### How it uses Relate (mode: single file)
-We chose the **single file** mode. The whole curated graph is one committed file, `data/medpath.rl`, which judges can open with `relate -d data/medpath.rl`, which can be served to an agent, and which can be rebuilt from the CSVs in three commands.
+We chose the **single file** mode (`data/medpath.rl`). The whole curated graph is one committed file, `data/medpath.rl`, which judges can open with `relate -d data/medpath.rl`, which can be served to an agent, and which can be rebuilt from the CSVs in three commands.
 
 **Why Relate at all.**
 
@@ -106,7 +158,7 @@ UI primitives in `src/components/ui` are shadcn/ui components generated by the L
 - [x] GitHub topic `relate` (and `relate-neo4j-hackathon`)
 - [x] Persistent Relate store judges can inspect: `data/medpath.rl`
 - [x] Working code with Relate running: browser worker, Python tests, MCP server
-- [ ] Demo video, 1 to 2 minutes (not recorded yet)
+- [x] Demo video, 1 to 2 minutes: https://youtu.be/bJmsUGRXGTM (1:50)
 - [x] README follows the template: Use case, How it uses Relate (mode and why), Setup and run, Where the data lives
 - [x] Medical disclaimer in the app and the README
 - [x] Data attribution (FDA, NLM, DailyMed, DDInter CC BY-NC-SA 4.0)
