@@ -50,7 +50,7 @@ export function HowRelate({ edges, listIds, catalogCount, layout }: Props) {
         </p>
         {layout && edges.length > 0 && (
           <div className="mt-8">
-            <FullGraph edges={edges} layout={layout} listIds={listIds} />
+            <FullGraph edges={edges} layout={layout} listIds={listIds} svgHeight="auto" />
             <p className="mt-2 text-sm text-muted-foreground">
               The complete mechanism layer, read from the Relate store. The store also holds{" "}
               {catalogCount ? "the" : ""} DDInter drug-pair edges and ATC classes, which are not drawn here.

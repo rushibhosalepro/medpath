@@ -79,8 +79,9 @@ function Index() {
   const [mechanismEdges, setMechanismEdges] = useState<MechanismEdge[]>([]);
   const [layout, setLayout] = useState<GraphLayout | null>(null);
   const [view, setView] = useState<"graph" | "answer">("graph");
-  const hadFindings = useRef(false);
+  const [exampleName, setExampleName] = useState<string | null>(null);
   const ticket = useRef(0);
+  const loadDemoRef = useRef<(ids: string[], name?: string) => Promise<void>>(async () => undefined);
 
   useEffect(() => {
     const client = createMedpathClient();
@@ -105,8 +106,13 @@ function Index() {
         setErrorMessage(error.message);
         setStatus("error");
       });
+    const firstVisit = window.localStorage.getItem(STORAGE_KEY) === null;
     setMeds(loadSaved());
     setHydrated(true);
+    if (firstVisit) {
+      const start = DEMO_LISTS.find((d) => d.id === "blocked-routes");
+      client.ready.then(() => start && loadDemoRef.current(start.ids, start.label)).catch(() => undefined);
+    }
     return () => {
       client.terminate();
       clientRef.current = null;
@@ -152,9 +158,14 @@ function Index() {
   }, [idsKey, status]);
 
   const search = useCallback((query: string) => clientRef.current!.search(query), []);
-  const addMedicine = (medicine: Medicine) =>
+  const addMedicine = (medicine: Medicine) => {
+    setExampleName(null);
     setMeds((current) => (current.some((m) => m.id === medicine.id) ? current : [...current, medicine]));
-  const removeMedicine = (id: string) => setMeds((current) => current.filter((m) => m.id !== id));
+  };
+  const removeMedicine = (id: string) => {
+    setExampleName(null);
+    setMeds((current) => current.filter((m) => m.id !== id));
+  };
 
   const findById = async (id: string): Promise<Medicine | undefined> => {
     const client = clientRef.current;
@@ -172,20 +183,17 @@ function Index() {
     }
   };
 
-  const loadDemo = async (ids: string[]) => {
+  const loadDemo = async (ids: string[], name?: string) => {
     try {
       const found = await Promise.all(ids.map(findById));
       setMeds(found.filter((m): m is Medicine => !!m));
+      setExampleName(name ?? null);
     } catch (error) {
       setAnalysisError(error instanceof Error ? error.message : "Could not load that list.");
     }
   };
 
-  // Show the graph first. Switch to the answer the first time a list produces warnings.
-  useEffect(() => {
-    if (findings.length > 0 && !hadFindings.current) setView("answer");
-    hadFindings.current = findings.length > 0;
-  }, [findings.length]);
+  loadDemoRef.current = loadDemo;
 
   const toggleById = (id: string) => {
     if (meds.some((m) => m.id === id)) removeMedicine(id);
@@ -203,12 +211,11 @@ function Index() {
     { value: mechanismEdges.length || "--", label: "sourced enzyme edges" },
     { value: "0", label: "servers or API keys" },
   ];
-  const blocked = DEMO_LISTS.find((d) => d.id === "blocked-routes");
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="no-print border-b border-border bg-card">
-        <div className="mx-auto max-w-[1180px] px-4 pb-8 pt-6">
+        <div className="mx-auto max-w-[1180px] px-4 pb-4 pt-4">
           <nav className="flex items-center justify-between text-[15px]">
             <span className="flex items-center gap-2 font-bold tracking-[0.06em] text-primary">
               <Wrench className="size-[17px]" aria-hidden /> MEDPATH
@@ -222,81 +229,28 @@ function Index() {
               </a>
             </span>
           </nav>
-          <div className="mt-8 flex flex-col items-start gap-8 lg:flex-row lg:gap-12">
-            <div className="flex-1">
-              <h1 className="font-serif text-[34px] font-bold leading-[1.1] sm:text-[46px]">
-                Your medicines may be safe alone. Together, they may not be.
-              </h1>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                MedPath traces how one medicine affects the enzymes that process another, uncovering hidden interaction risks that pairwise checks can miss.</p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                {blocked && (
-                  <button
-                    type="button"
-                    disabled={!ready}
-                    onClick={() => {
-                      void loadDemo(blocked.ids);
-                      document.getElementById("workspace")?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="inline-flex h-12 items-center rounded-full bg-primary px-6 text-base font-bold text-primary-foreground hover:opacity-90 disabled:opacity-60"
-                  >
-                    See how MedPath finds hidden risks
-                  </button>
-                )}
-                <a
-                  href="#workspace"
-                  className="inline-flex h-12 items-center rounded-full border border-border bg-card px-6 text-base font-bold hover:border-primary"
-                >
-                  Check my medicine list
-                </a>
-              </div>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {["FDA + DDInter data", "Runs in your browser", "Your list never leaves your device", "No sign-up"].map(
-                  (chip) => (
-                    <li key={chip} className="rounded-full border border-border bg-card px-2.5 py-0.5 text-xs">
-                      {chip}
-                    </li>
-                  ),
-                )}
-              </ul>
-            </div>
-            <div
-              className="w-full shrink-0 rounded-[14px] border border-border bg-background p-5 lg:w-[340px]"
-              aria-label="Example: clarithromycin blocks CYP3A4, which clears simvastatin"
-            >
-              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                A path a pair lookup misses
-              </p>
-              <div className="flex items-center justify-between text-[13px] font-bold">
-                <span className="rounded-full border border-border bg-card px-2.5 py-1">Clarithromycin</span>
-                <span className="rounded-full border border-border bg-card px-2.5 py-1">Simvastatin</span>
-              </div>
-              <div className="mt-1 flex justify-between px-6 text-[11px] font-semibold">
-                <span className="text-sev-high">blocks &#8600;</span>
-                <span className="text-primary">&#8601; clears</span>
-              </div>
-              <div className="mx-auto mt-1 w-fit rounded-full bg-sev-high-soft px-3 py-1 text-[13px] font-bold text-sev-high">
-                Liver enzyme CYP3A4
-              </div>
-              <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-                Simvastatin is cleared by CYP3A4. Clarithromycin blocks it, so simvastatin builds up.{" "}
-                <b className="text-foreground">The enzyme in the middle is the explanation.</b>
-              </p>
-            </div>
-          </div>
-          <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-6 sm:grid-cols-4">
+          <h1 className="mt-3 font-serif text-[26px] font-bold leading-tight sm:text-[34px]">
+            Your medicines may be safe alone. Together, they may not be.
+          </h1>
+          <p className="mt-1 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
+            MedPath traces how one medicine affects the enzymes that process another, uncovering hidden interaction
+            risks that pairwise checks can miss.
+          </p>
+          <dl className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-muted-foreground">
             {stats.map((s) => (
-              <div key={s.label}>
+              <div key={s.label} className="flex items-baseline gap-1.5">
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="font-serif text-3xl font-bold text-primary">{s.value}</dd>
-                <dd className="text-sm text-muted-foreground">{s.label}</dd>
+                <dd className="font-serif text-xl font-bold text-primary">{s.value}</dd>
+                <dd>{s.label}</dd>
               </div>
             ))}
+            <span className="rounded-full border border-border px-2.5 py-0.5 text-xs">Runs in your browser</span>
+            <span className="rounded-full border border-border px-2.5 py-0.5 text-xs">No sign-up</span>
           </dl>
         </div>
       </header>
 
-      <main id="workspace" className="mx-auto max-w-[1180px] scroll-mt-4 px-4 py-8">
+      <main id="workspace" className="mx-auto max-w-[1180px] scroll-mt-4 px-4 py-5">
         <div className="grid items-start gap-8 lg:grid-cols-[400px_minmax(0,1fr)]">
           <section
             aria-labelledby="list-heading"
@@ -305,6 +259,11 @@ function Index() {
             <h2 id="list-heading" className="mb-4 font-serif text-[24px] font-bold">
               1. Your list
             </h2>
+            {exampleName && (
+              <p className="mb-3 rounded-lg bg-accent px-3 py-2 text-sm text-accent-foreground">
+                Showing the example &ldquo;{exampleName}&rdquo;. Clear it or add your own.
+              </p>
+            )}
             {status === "error" ? (
               <div role="alert" className="rounded-xl border border-sev-high/30 bg-sev-high-soft p-4 text-sm">
                 <p className="font-semibold text-sev-high">The interaction graph could not start.</p>
@@ -357,7 +316,10 @@ function Index() {
                 </ul>
                 <p className="mt-2 flex items-center justify-between text-sm text-muted-foreground">
                   {meds.length} added
-                  <button type="button" onClick={() => setMeds([])} className="underline-offset-2 hover:text-foreground hover:underline">
+                  <button type="button" onClick={() => {
+                      setExampleName(null);
+                      setMeds([]);
+                    }} className="underline-offset-2 hover:text-foreground hover:underline">
                     Clear
                   </button>
                 </p>
@@ -391,7 +353,7 @@ function Index() {
                     <li key={demo.id}>
                       <button
                         type="button"
-                        onClick={() => loadDemo(demo.ids)}
+                        onClick={() => loadDemo(demo.ids, demo.label)}
                         className="w-full rounded-lg border border-transparent px-2 py-1.5 text-left text-sm hover:border-border hover:bg-background"
                       >
                         <span className="font-semibold text-primary">{demo.label}</span>
@@ -404,10 +366,11 @@ function Index() {
           </section>
 
           <section aria-labelledby="results-heading" aria-live="polite" className="min-w-0">
-            <h2 id="results-heading" className="mb-5 font-serif text-[24px] font-bold">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="results-heading" className="font-serif text-[24px] font-bold">
               2. What MedPath found
             </h2>
-            <div role="tablist" aria-label="Result view" className="no-print mb-4 inline-flex rounded-full border border-border bg-card p-1 text-sm font-semibold">
+            <div role="tablist" aria-label="Result view" className="no-print inline-flex rounded-full border border-border bg-card p-1 text-sm font-semibold">
               {(
                 [
                   ["graph", "The graph"],
@@ -426,6 +389,22 @@ function Index() {
                 </button>
               ))}
             </div>
+            </div>
+            {view === "graph" && findings.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setView("answer")}
+                className={`no-print mb-3 flex w-full items-center gap-3 rounded-[14px] border-l-[6px] px-4 py-3 text-left ${
+                  highTone ? "border-sev-high bg-sev-high-soft" : "border-sev-moderate bg-sev-moderate-soft"
+                }`}
+              >
+                <AlertTriangle className={`size-5 shrink-0 ${highTone ? "text-sev-high" : "text-sev-moderate"}`} aria-hidden />
+                <span className="flex-1 text-[15px]">
+                  <b>{verdict.eyebrow}:</b> {verdict.headline} <span className="text-muted-foreground">({findings.length} warnings)</span>
+                </span>
+                <span className="shrink-0 text-sm font-bold text-primary">See the answer &rsaquo;</span>
+              </button>
+            )}
             {view === "graph" && (
               <div className="no-print">
                 {layout && mechanismEdges.length > 0 ? (
@@ -435,9 +414,9 @@ function Index() {
                     <Loader2 className="size-4 animate-spin" aria-hidden /> Drawing the graph...
                   </p>
                 )}
-                <p className="mt-3 text-sm text-muted-foreground">
-                  This is the graph MedPath reasons over, stored in Relate. Click any dot to add it to your list; its
-                  edges light up. Two medicines are risky together when a path joins them through an enzyme.
+                <p className="mt-2 text-sm text-muted-foreground">
+                  The graph MedPath reasons over, stored in Relate. Click any dot to add it to your list and its edges
+                  light up.
                 </p>
               </div>
             )}

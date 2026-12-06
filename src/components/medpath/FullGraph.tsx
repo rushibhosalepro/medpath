@@ -16,6 +16,8 @@ interface Props {
   /** Click a medicine to add it to (or remove it from) the list. */
   onToggle?: (id: string) => void;
   className?: string;
+  /** CSS height of the drawing. The default fits the first screen; pass "auto" to use the natural aspect ratio. */
+  svgHeight?: string;
 }
 
 const REL_COLOUR = { INHIBITS: "#dc2626", INDUCES: "#d97706", SUBSTRATE_OF: "#64748b" } as const;
@@ -28,7 +30,7 @@ const KIND_COLOUR = {
 const LABELLED = 26; // always label this many of the best-connected medicines
 
 /** The whole mechanism layer of the Relate graph: every medicine and the enzymes that clear or are changed by it. */
-export function FullGraph({ edges, layout, listIds, onToggle, className }: Props) {
+export function FullGraph({ edges, layout, listIds, onToggle, className, svgHeight = "clamp(380px, calc(100vh - 360px), 700px)" }: Props) {
   const [hover, setHover] = useState<string | null>(null);
   const onList = useMemo(() => new Set(listIds), [listIds]);
 
@@ -54,6 +56,15 @@ export function FullGraph({ edges, layout, listIds, onToggle, className }: Props
     return enzymes;
   }, [edges, onList]);
 
+  // Crop the drawing to where the nodes are, so the graph fills the panel instead of floating in it.
+  const box = useMemo(() => {
+    const points = [...Object.values(layout.drugs), ...Object.values(layout.enzymes)];
+    const xs = points.map((p) => p[0]);
+    const ys = points.map((p) => p[1]);
+    const x0 = Math.max(0, Math.min(...xs) - 60);
+    const y0 = Math.max(0, Math.min(...ys) - 24);
+    return { x: x0, y: y0, w: Math.min(layout.width, Math.max(...xs) + 90) - x0, h: Math.min(layout.height, Math.max(...ys) + 28) - y0 };
+  }, [layout]);
   const anyList = onList.size > 0;
   const hoverEdges = hover ? edges.filter((e) => e.id === hover || e.enzyme === hover) : [];
   const hovered = new Set(hoverEdges.map((e) => e.id));
@@ -66,10 +77,11 @@ export function FullGraph({ edges, layout, listIds, onToggle, className }: Props
   return (
     <figure className={className}>
       <svg
-        viewBox={`0 0 ${layout.width} ${layout.height}`}
+        viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
         role="img"
         aria-label={`The Relate graph: ${stats.medicines} medicines, supplements and foods linked to ${stats.enzymes} liver enzymes by ${stats.edges} edges.`}
-        className="h-auto w-full rounded-[14px] border border-border bg-card"
+        className="w-full rounded-[14px] border border-border bg-card"
+        style={{ height: svgHeight }}
       >
         <g>
           {edges.map((e, i) => {
@@ -120,7 +132,7 @@ export function FullGraph({ edges, layout, listIds, onToggle, className }: Props
                     x={x > layout.width - 130 ? x - 8 : x + 8}
                     textAnchor={x > layout.width - 130 ? "end" : "start"}
                     y={y + 3.5}
-                    fontSize={mine ? 12 : 10}
+                    fontSize={mine ? 15 : 12}
                     fontWeight={mine ? 700 : 500}
                     fill="#16232a"
                     style={{ paintOrder: "stroke", stroke: "#fff", strokeWidth: 3 }}
@@ -139,16 +151,16 @@ export function FullGraph({ edges, layout, listIds, onToggle, className }: Props
             return (
               <g key={name} onMouseEnter={() => setHover(name)} onMouseLeave={() => setHover(null)}>
                 <rect
-                  x={x - 40}
-                  y={y - 16}
-                  width={80}
-                  height={32}
-                  rx={16}
+                  x={x - 48}
+                  y={y - 18}
+                  width={96}
+                  height={36}
+                  rx={18}
                   fill={active ? "#0f6b6b" : "#e6f1f1"}
                   stroke="#0f6b6b"
                   strokeWidth={active ? 0 : 1.5}
                 />
-                <text x={x} y={y + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill={active ? "#fff" : "#0f6b6b"} pointerEvents="none">
+                <text x={x} y={y + 6} textAnchor="middle" fontSize={17} fontWeight={700} fill={active ? "#fff" : "#0f6b6b"} pointerEvents="none">
                   {name}
                 </text>
               </g>
