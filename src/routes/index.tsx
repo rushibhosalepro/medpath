@@ -3,6 +3,7 @@ import { AlertTriangle, Loader2, Plus, Printer, RotateCcw, ShieldCheck, Wrench, 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Disclaimer } from "@/components/medpath/Disclaimer";
 import { FindingCard } from "@/components/medpath/FindingCard";
+import { FullGraph, type GraphLayout } from "@/components/medpath/FullGraph";
 import { HowItWorks } from "@/components/medpath/HowItWorks";
 import { HowRelate } from "@/components/medpath/HowRelate";
 import { MedPicker } from "@/components/medpath/MedPicker";
@@ -76,6 +77,9 @@ function Index() {
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState("");
   const [mechanismEdges, setMechanismEdges] = useState<MechanismEdge[]>([]);
+  const [layout, setLayout] = useState<GraphLayout | null>(null);
+  const [view, setView] = useState<"graph" | "answer">("graph");
+  const hadFindings = useRef(false);
   const ticket = useRef(0);
 
   useEffect(() => {
@@ -85,6 +89,10 @@ function Index() {
       .then((info) => {
         setCatalogCount(info.catalogCount);
         setStatus("ready");
+        fetch(`${import.meta.env.BASE_URL}graph-layout.json`)
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+          .then((l: GraphLayout) => setLayout(l))
+          .catch((error: Error) => console.error("Could not load the graph layout:", error));
         client
           .graph()
           .then(setMechanismEdges)
@@ -171,6 +179,17 @@ function Index() {
     } catch (error) {
       setAnalysisError(error instanceof Error ? error.message : "Could not load that list.");
     }
+  };
+
+  // Show the graph first. Switch to the answer the first time a list produces warnings.
+  useEffect(() => {
+    if (findings.length > 0 && !hadFindings.current) setView("answer");
+    hadFindings.current = findings.length > 0;
+  }, [findings.length]);
+
+  const toggleById = (id: string) => {
+    if (meds.some((m) => m.id === id)) removeMedicine(id);
+    else void quickAdd(id);
   };
 
   const ready = status === "ready";
@@ -388,6 +407,41 @@ function Index() {
             <h2 id="results-heading" className="mb-5 font-serif text-[24px] font-bold">
               2. What MedPath found
             </h2>
+            <div role="tablist" aria-label="Result view" className="no-print mb-4 inline-flex rounded-full border border-border bg-card p-1 text-sm font-semibold">
+              {(
+                [
+                  ["graph", "The graph"],
+                  ["answer", findings.length > 0 ? `Answer (${findings.length})` : "Answer"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={view === key}
+                  onClick={() => setView(key)}
+                  className={`rounded-full px-4 py-1.5 ${view === key ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {view === "graph" && (
+              <div className="no-print">
+                {layout && mechanismEdges.length > 0 ? (
+                  <FullGraph edges={mechanismEdges} layout={layout} listIds={meds.map((m) => m.id)} onToggle={toggleById} />
+                ) : (
+                  <p className="flex items-center gap-2 rounded-[14px] border border-border bg-card p-6 text-sm text-muted-foreground" role="status">
+                    <Loader2 className="size-4 animate-spin" aria-hidden /> Drawing the graph...
+                  </p>
+                )}
+                <p className="mt-3 text-sm text-muted-foreground">
+                  This is the graph MedPath reasons over, stored in Relate. Click any dot to add it to your list; its
+                  edges light up. Two medicines are risky together when a path joins them through an enzyme.
+                </p>
+              </div>
+            )}
+            <div hidden={view === "graph"}>
             {meds.length < 2 && (
               <div className="rounded-[14px] border border-dashed border-border bg-card/60 p-8 text-center">
                 <p className="font-serif text-xl font-semibold">
@@ -478,6 +532,7 @@ function Index() {
                 </ul>
               </>
             )}
+            </div>
             <div className="mt-6">
               <Disclaimer />
             </div>
@@ -486,7 +541,7 @@ function Index() {
       </main>
 
       <HowItWorks />
-      <HowRelate edges={mechanismEdges} listIds={meds.map((m) => m.id)} catalogCount={catalogCount} />
+      <HowRelate edges={mechanismEdges} listIds={meds.map((m) => m.id)} catalogCount={catalogCount} layout={layout} />
 
       <footer className="no-print border-t border-border bg-card">
         <div className="mx-auto max-w-[1180px] space-y-2 px-4 py-6 text-xs leading-relaxed text-muted-foreground">

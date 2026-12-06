@@ -2,6 +2,7 @@ import { Bot, Database, Globe } from "lucide-react";
 import type { MechanismEdge } from "@/lib/medpath/contracts";
 import r1 from "../../../queries/r1-inhibition.cypher?raw";
 import r4 from "../../../queries/r4-blocked-escape-routes.cypher?raw";
+import { FullGraph, type GraphLayout } from "./FullGraph";
 import { GraphExplorer } from "./GraphExplorer";
 
 const WAYS = [
@@ -32,9 +33,10 @@ interface Props {
   edges: MechanismEdge[];
   listIds: string[];
   catalogCount: number | null;
+  layout: GraphLayout | null;
 }
 
-export function HowRelate({ edges, listIds, catalogCount }: Props) {
+export function HowRelate({ edges, listIds, catalogCount, layout }: Props) {
   const enzymes = new Set(edges.map((e) => e.enzyme)).size;
   return (
     <section id="relate" aria-labelledby="relate-heading" className="scroll-mt-6 border-t border-border">
@@ -46,6 +48,15 @@ export function HowRelate({ edges, listIds, catalogCount }: Props) {
           The graph is the product, not a decoration. Every warning is a path that a Cypher query returns, and the
           same graph is reachable three ways.
         </p>
+        {layout && edges.length > 0 && (
+          <div className="mt-8">
+            <FullGraph edges={edges} layout={layout} listIds={listIds} />
+            <p className="mt-2 text-sm text-muted-foreground">
+              The complete mechanism layer, read from the Relate store. The store also holds{" "}
+              {catalogCount ? "the" : ""} DDInter drug-pair edges and ATC classes, which are not drawn here.
+            </p>
+          </div>
+        )}
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {WAYS.map((way) => (
             <li key={way.title} className="flex flex-col rounded-[14px] border border-border bg-card p-5">

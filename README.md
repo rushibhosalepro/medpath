@@ -2,6 +2,20 @@
 
 **Your medicines may be safe alone. Together, they may not be. MedPath traces how one medicine affects the enzymes that process another (Drug A blocks the liver enzyme that clears Drug B), uncovering hidden interaction risks that pairwise checks can miss, and runs entirely in your browser.**
 
+## The graph
+
+![The complete MedPath graph in Relate: 188 medicines, supplements and foods around the 7 liver enzymes that clear them, joined by 272 FDA and drug-label edges](docs/graph.png)
+
+This is the whole mechanism layer of the Relate store `data/medpath.rl`, drawn by the app from the same data. Each dot is a medicine, supplement or food. Each of the 7 pills is a liver enzyme. A red line means the item **blocks** the enzyme, an amber line means it **speeds it up**, and a dashed line means the enzyme **clears** the item. Two medicines are risky together when a path joins them through an enzyme. The store also holds 5,538 DDInter drug-pair edges and ATC classes, which are not drawn.
+
+In the demo this graph is the first thing you see, and clicking a dot adds that medicine to your list. With a list, its edges light up:
+
+![The same graph with a blood thinner list highlighted: warfarin, fluconazole, ciprofloxacin, metoprolol and paroxetine](docs/graph-warfarin.png)
+
+Then the answer, with the path behind every warning:
+
+![The answer view: a verdict, who is affected, and the warning path from fluconazole and ciprofloxacin through three enzymes to warfarin](docs/answer.png)
+
 Entry for the Relate by Neo4j hackathon. Topics: `relate`, `relate-neo4j-hackathon`.
 
 > **Informational only, not medical advice.** No warning does not mean a combination is safe. Ask your pharmacist or doctor.
@@ -55,7 +69,7 @@ python etl/enrich_rxnav.py         # (optional, network) ATC class and brand nam
 python etl/import_fda.py           # FDA table + curated catalog -> data/raw/drug_catalog.csv and fda_selected_edges.csv
 python data/raw/fetch_sources.py   # (optional, network) download DDInter CSV splits (once)
 python etl/extract_ddinter.py      # filter to catalog drugs -> data/curated/direct_interactions.csv
-python etl/build_graph.py          # curated CSVs -> data/medpath.rl and public/seed.json
+python etl/build_graph.py          # curated CSVs -> data/medpath.rl, public/seed.json and public/graph-layout.json
 python tests/test_rules.py         # known pairs must fire (e.g. clarithromycin + simvastatin)
 python eval/validate.py            # metrics against DDInter -> eval/results.md
 node tests/mcp_smoke.mjs           # serve the store over MCP and call read_cypher
@@ -75,6 +89,8 @@ You do not need to run any of this to use the app: the curated CSVs, the store a
 | `data/curated/*.csv` | Cleaned edges that the ETL loads |
 | `data/medpath.rl` | The persistent Relate store |
 | `public/seed.json` | The same graph as Cypher statements, loaded in the browser |
+| `public/graph-layout.json` | Fixed positions for the graph drawing (`etl/layout.py`) |
+| `docs/*.png` | Screenshots of the app used in this README |
 | `queries/*.cypher` | R1–R5, alternatives, search and list writes. The app and the tests run these exact files |
 
 ## Measured result

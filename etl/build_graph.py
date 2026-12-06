@@ -19,11 +19,14 @@ from pathlib import Path
 import pandas as pd
 import relate
 
+from layout import WIDTH, HEIGHT, compute_layout
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 CURATED = ROOT / "data" / "curated"
 STORE = ROOT / "data" / "medpath.rl"
 SEED = ROOT / "public" / "seed.json"
+LAYOUT = ROOT / "public" / "graph-layout.json"
 
 STRENGTH_SCORE = {"strong": 3, "moderate": 2, "weak": 1}
 SENSITIVITY_SCORE = {"sensitive": 3, "moderate": 2, "weak": 1}
@@ -199,6 +202,11 @@ def main() -> None:
 
     SEED.parent.mkdir(parents=True, exist_ok=True)
     SEED.write_text(json.dumps({"version": 1, "counts": counts, "statements": stmts}, separators=(",", ":")))
+    linked = edges.drop_duplicates(["drug_id", "enzyme"])
+    drug_ids = sorted(set(linked["drug_id"]))
+    layout = compute_layout(drug_ids, sorted(set(linked["enzyme"])), list(zip(linked["drug_id"], linked["enzyme"])))
+    LAYOUT.write_text(json.dumps({"width": WIDTH, "height": HEIGHT, **layout}, separators=(",", ":")))
+    print(f"Wrote {LAYOUT.relative_to(ROOT)} ({len(drug_ids)} medicines, {len(layout['enzymes'])} enzymes)")
     print(f"Built {STORE.relative_to(ROOT)}: {counts}")
     print(f"Wrote {SEED.relative_to(ROOT)} ({SEED.stat().st_size // 1024} KB, {len(stmts)} statements)")
 

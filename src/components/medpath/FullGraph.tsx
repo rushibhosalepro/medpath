@@ -1,0 +1,182 @@
+import { useMemo, useState } from "react";
+import type { MechanismEdge } from "@/lib/medpath/contracts";
+
+export interface GraphLayout {
+  width: number;
+  height: number;
+  enzymes: Record<string, [number, number]>;
+  drugs: Record<string, [number, number]>;
+}
+
+interface Props {
+  edges: MechanismEdge[];
+  layout: GraphLayout;
+  /** Medicine ids on the user's list. Their edges are drawn bold and everything else fades. */
+  listIds: string[];
+  /** Click a medicine to add it to (or remove it from) the list. */
+  onToggle?: (id: string) => void;
+  className?: string;
+}
+
+const REL_COLOUR = { INHIBITS: "#dc2626", INDUCES: "#d97706", SUBSTRATE_OF: "#64748b" } as const;
+const KIND_COLOUR = {
+  drug: "#0f6b6b",
+  food: "#b45309",
+  supplement: "#7c3aed",
+  exposure: "#475569",
+} as const;
+const LABELLED = 26; // always label this many of the best-connected medicines
+
+/** The whole mechanism layer of the Relate graph: every medicine and the enzymes that clear or are changed by it. */
+export function FullGraph({ edges, layout, listIds, onToggle, className }: Props) {
+  const [hover, setHover] = useState<string | null>(null);
+  const onList = useMemo(() => new Set(listIds), [listIds]);
+
+  const info = useMemo(() => {
+    const byDrug = new Map<string, { name: string; kind: string; degree: number }>();
+    for (const e of edges) {
+      const current = byDrug.get(e.id) ?? { name: e.name, kind: e.kind, degree: 0 };
+      current.degree += 1;
+      byDrug.set(e.id, current);
+    }
+    const top = new Set(
+      [...byDrug.entries()]
+        .sort((a, b) => b[1].degree - a[1].degree || a[1].name.localeCompare(b[1].name))
+        .slice(0, LABELLED)
+        .map(([id]) => id),
+    );
+    return { byDrug, top };
+  }, [edges]);
+
+  const touched = useMemo(() => {
+    const enzymes = new Set<string>();
+    for (const e of edges) if (onList.has(e.id)) enzymes.add(e.enzyme);
+    return enzymes;
+  }, [edges, onList]);
+
+  const anyList = onList.size > 0;
+  const hoverEdges = hover ? edges.filter((e) => e.id === hover || e.enzyme === hover) : [];
+  const hovered = new Set(hoverEdges.map((e) => e.id));
+  const stats = {
+    medicines: info.byDrug.size,
+    enzymes: Object.keys(layout.enzymes).length,
+    edges: edges.length,
+  };
+
+  return (
+    <figure className={className}>
+      <svg
+        viewBox={`0 0 ${layout.width} ${layout.height}`}
+        role="img"
+        aria-label={`The Relate graph: ${stats.medicines} medicines, supplements and foods linked to ${stats.enzymes} liver enzymes by ${stats.edges} edges.`}
+        className="h-auto w-full rounded-[14px] border border-border bg-card"
+      >
+        <g>
+          {edges.map((e, i) => {
+            const from = layout.drugs[e.id];
+            const to = layout.enzymes[e.enzyme];
+            if (!from || !to) return null;
+            const mine = onList.has(e.id);
+            const focus = hover !== null && (e.id === hover || e.enzyme === hover);
+            const bold = mine || focus;
+            const dim = (anyList || hover !== null) && !bold;
+            return (
+              <line
+                key={`${e.id}-${e.rel}-${e.enzyme}-${i}`}
+                x1={from[0]}
+                y1={from[1]}
+                x2={to[0]}
+                y2={to[1]}
+                stroke={REL_COLOUR[e.rel]}
+                strokeWidth={bold ? 2.4 : 0.9}
+                strokeDasharray={e.rel === "SUBSTRATE_OF" ? "4 3" : undefined}
+                opacity={bold ? 0.95 : dim ? 0.06 : 0.3}
+              />
+            );
+          })}
+        </g>
+        <g>
+          {Object.entries(layout.drugs).map(([id, [x, y]]) => {
+            const d = info.byDrug.get(id);
+            if (!d) return null;
+            const mine = onList.has(id);
+            const focus = hover === id || hovered.has(id);
+            const dim = (anyList || hover !== null) && !mine && !focus;
+            const label = mine || hover === id || (info.top.has(id) && !dim);
+            return (
+              <g
+                key={id}
+                onMouseEnter={() => setHover(id)}
+                onMouseLeave={() => setHover(null)}
+                onClick={() => onToggle?.(id)}
+                className={onToggle ? "cursor-pointer" : undefined}
+                opacity={dim ? 0.25 : 1}
+              >
+                <circle cx={x} cy={y} r={mine ? 6.5 : 4 + Math.min(d.degree, 4) * 0.4} fill={KIND_COLOUR[d.kind as keyof typeof KIND_COLOUR] ?? KIND_COLOUR.drug} stroke={mine ? "#16232a" : "#fff"} strokeWidth={mine ? 2 : 0.8}>
+                  <title>{`${d.name}${onToggle ? (mine ? " (click to remove)" : " (click to add)") : ""}`}</title>
+                </circle>
+                {label && (
+                  <text
+                    x={x > layout.width - 130 ? x - 8 : x + 8}
+                    textAnchor={x > layout.width - 130 ? "end" : "start"}
+                    y={y + 3.5}
+                    fontSize={mine ? 12 : 10}
+                    fontWeight={mine ? 700 : 500}
+                    fill="#16232a"
+                    style={{ paintOrder: "stroke", stroke: "#fff", strokeWidth: 3 }}
+                    pointerEvents="none"
+                  >
+                    {d.name}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </g>
+        <g>
+          {Object.entries(layout.enzymes).map(([name, [x, y]]) => {
+            const active = touched.has(name) || hover === name;
+            return (
+              <g key={name} onMouseEnter={() => setHover(name)} onMouseLeave={() => setHover(null)}>
+                <rect
+                  x={x - 40}
+                  y={y - 16}
+                  width={80}
+                  height={32}
+                  rx={16}
+                  fill={active ? "#0f6b6b" : "#e6f1f1"}
+                  stroke="#0f6b6b"
+                  strokeWidth={active ? 0 : 1.5}
+                />
+                <text x={x} y={y + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill={active ? "#fff" : "#0f6b6b"} pointerEvents="none">
+                  {name}
+                </text>
+              </g>
+            );
+          })}
+        </g>
+      </svg>
+      <figcaption className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        <span>
+          <b className="text-foreground">{stats.medicines}</b> medicines, supplements and foods &middot;{" "}
+          <b className="text-foreground">{stats.enzymes}</b> enzymes &middot;{" "}
+          <b className="text-foreground">{stats.edges}</b> edges
+        </span>
+        <span className="flex items-center gap-1">
+          <i className="inline-block h-0.5 w-5" style={{ background: REL_COLOUR.INHIBITS }} /> blocks
+        </span>
+        <span className="flex items-center gap-1">
+          <i className="inline-block h-0.5 w-5" style={{ background: REL_COLOUR.INDUCES }} /> speeds up
+        </span>
+        <span className="flex items-center gap-1">
+          <i className="inline-block w-5 border-t-2 border-dashed" style={{ borderColor: REL_COLOUR.SUBSTRATE_OF }} /> cleared by
+        </span>
+        <span className="flex items-center gap-1">
+          <i className="inline-block size-2 rounded-full" style={{ background: KIND_COLOUR.drug }} /> medicine
+          <i className="ml-2 inline-block size-2 rounded-full" style={{ background: KIND_COLOUR.food }} /> food
+          <i className="ml-2 inline-block size-2 rounded-full" style={{ background: KIND_COLOUR.supplement }} /> supplement
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
