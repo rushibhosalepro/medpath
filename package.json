@@ -4,8 +4,11 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/compress-wasm.mjs",
     "dev": "vite dev",
+    "prebuild": "node scripts/compress-wasm.mjs",
     "build": "vite build",
+    "prebuild:dev": "node scripts/compress-wasm.mjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",

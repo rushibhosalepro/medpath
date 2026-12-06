@@ -33,9 +33,32 @@ function post(message: WorkerResponse) {
   ctx.postMessage(message);
 }
 
+// Optional gzip copy of the module (made by scripts/compress-wasm.mjs): about 3x smaller than the raw .wasm.
+const gzipped = Object.values(
+  import.meta.glob("../generated/relate_bg.wasmgz", { query: "?url", import: "default", eager: true }),
+)[0] as string | undefined;
+
+async function loadWasm(): Promise<BufferSource | string> {
+  if (gzipped && typeof DecompressionStream !== "undefined") {
+    try {
+      const response = await fetch(gzipped);
+      if (response.ok && response.body) {
+        const bytes = await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+        return bytes;
+      }
+    } catch {
+      /* fall through to the plain module */
+    }
+  }
+  return wasmUrl;
+}
+
 async function start() {
-  await init({ module_or_path: wasmUrl });
-  const response = await fetch(`${import.meta.env.BASE_URL}seed.json`);
+  // Start every download at once: the seed must not wait for the 7 MB module.
+  const seedRequest = fetch(`${import.meta.env.BASE_URL}seed.json`);
+  seedRequest.catch(() => undefined);
+  await init({ module_or_path: await loadWasm() });
+  const response = await seedRequest;
   if (!response.ok) throw new Error(`Could not load the medicine data (HTTP ${response.status}).`);
   const seed = (await response.json()) as {
     counts: { drugs: number; edges: number };

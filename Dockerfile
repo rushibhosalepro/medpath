@@ -9,6 +9,7 @@ RUN bun install --frozen-lockfile
 COPY . .
 # The default build targets Cloudflare Workers. Ask Nitro for a plain Node server instead.
 ENV NITRO_PRESET=node-server
+RUN bun scripts/compress-wasm.mjs
 RUN bun run build
 
 FROM node:22-slim
