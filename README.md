@@ -1,62 +1,74 @@
 # MedPath
 
-**Your medicines may be safe alone. Together, they may not be. MedPath traces how one medicine affects the enzymes that process another (Drug A blocks the liver enzyme that clears Drug B), uncovering hidden interaction risks that pairwise checks can miss, and runs entirely in your browser.**
+**Your medicines may be safe alone. Together, they may not be. MedPath finds the hidden path (one medicine blocks the liver enzyme that clears another) and shows it, running entirely in your browser on a Relate graph.**
 
-## The graph
-
-![What a judge sees on the first screen: the graph with an example list already highlighted, the verdict above it, and the search box on the left](docs/first-screen.png)
-
-Open the demo and the graph is already on screen, with a blood-thinner example loaded so its paths are lit. Nothing to scroll, type or click first. The verdict and the warnings sit directly below the graph.
-
-![The complete MedPath graph in Relate: 188 medicines, supplements and foods around the 7 liver enzymes that clear them, joined by 272 FDA and drug-label edges and 4,764 DDInter drug pairs](docs/graph.png)
-
-The `/graph` page as a visitor sees it:
-
-![The /graph page with its heading, the complete graph and the legend](docs/graph-page.png)
-
-This is the complete graph from the Relate store `data/medpath.rl`, drawn by the app on its own page (`/graph`, linked from the header) so the main page stays fast. It reads straight from Relate in the browser. Each dot is a medicine, supplement or food. Each of the 7 pills is a liver enzyme. A red line means the item **blocks** the enzyme, an amber line means it **speeds it up**, and a dashed line means the enzyme **clears** the item. Two medicines are risky together when a path joins them through an enzyme. The purple haze is the 4,764 DDInter drug-pair edges between these medicines (the store holds 5,538 in total, and the rest involve drugs with no enzyme data). ATC classes are stored too but not drawn.
-
-In the demo this graph is the first thing you see, and clicking a dot adds that medicine to your list. With a list, its edges light up:
-
-![The same graph with a blood thinner list highlighted: warfarin, fluconazole, ciprofloxacin, metoprolol and paroxetine](docs/graph-warfarin.png)
-
-Directly below the graph is the answer, with the path behind every warning:
-
-![The answer view: a verdict, who is affected, and the warning path from fluconazole and ciprofloxacin through three enzymes to warfarin](docs/answer.png)
-
-Entry for the Relate by Neo4j hackathon. Topics: `relate`, `relate-neo4j-hackathon`.
+[**Live demo**](https://p01--medpath-deploy--mzztlpyxqjgs.code.run/) · [Complete graph](https://p01--medpath-deploy--mzztlpyxqjgs.code.run/graph) · Topics: `relate`, `relate-neo4j-hackathon` · Entry for the Relate by Neo4j hackathon
 
 > **Informational only, not medical advice.** No warning does not mean a combination is safe. Ask your pharmacist or doctor.
 
+![The first screen of the demo: the graph with an example list lit up, the verdict above it and the search box on the left](docs/first-screen.png)
+
 ## Use case
 
-A caregiver manages an elderly parent's six or more medicines, supplements and foods. Each pair may look fine in a lookup table. MedPath adds them all to one graph and finds paths through shared liver (CYP) enzymes, including the cases a pairwise table cannot express:
+**The problem.** Someone takes five medicines. A lookup table says each pair is fine. But the body clears medicines through a small set of liver enzymes, and one medicine can block the enzyme that another one needs. The second medicine then builds up. A table of pairs cannot show why, and it cannot see when several medicines together close every way out.
 
-1. Add medicines, with autocomplete over generic names, brand names and synonyms. Foods and supplements are included (grapefruit juice, St. John's wort, curcumin, diosmin, tobacco smoke).
-2. See a ranked list of warnings with a severity badge, a plain-English sentence and the source of every edge.
-3. Open a warning to see the path (Drug → Enzyme ← Drug) and a collapsible "Cypher used" panel with the exact query.
-4. See same-class alternatives that don't depend on the blocked enzyme, to take to a pharmacist.
+**The user.** A caregiver looking after a parent with six or more medicines, supplements and foods (grapefruit juice and St. John's wort count). Pharmacists and AI agents are the secondary users: the pharmacist gets a clear sentence to check, the agent gets explainable context instead of guessing.
+
+**The idea in one example.**
+
+```
+Clarithromycin --blocks--> CYP3A4 <--clears-- Simvastatin
+```
+
+Simvastatin is cleared by the liver enzyme CYP3A4. Clarithromycin blocks that enzyme, so simvastatin may build up. The enzyme in the middle is the explanation, and it is what a table of pairs leaves out.
+
+**The part only a graph can do: the blocked escape route (R4).** Warfarin leaves the body through three enzymes: CYP2C9, CYP1A2 and CYP3A4. Fluconazole blocks CYP2C9 and CYP3A4. Ciprofloxacin blocks CYP1A2. Neither drug closes every route alone, but together they do. MedPath finds that by following paths, and shows all of them.
+
+**What connects to what.** Medicines, supplements and foods (nodes) connect to liver enzymes (nodes) by three relationships: *blocks*, *speeds up* and *is cleared by*. Two items on a person's list are linked when a path joins them through an enzyme. Every edge keeps its strength and its source link.
+
+**What you do in the app.**
+1. Add medicines by generic or brand name, or click a dot in the graph.
+2. Read the verdict and the ranked warnings, each in plain English with a severity and its sources.
+3. Open a warning to see the path and the exact Cypher that found it.
+4. Copy a ready sentence to say to the pharmacist, or print the page. Same-class alternatives are listed as questions for a prescriber, not as advice.
+
+**What it looks for.**
 
 | Rule | Pattern | What it finds |
 |---|---|---|
 | R1 | `(a)-[:INHIBITS]->(e)<-[:SUBSTRATE_OF]-(b)` | A blocks the enzyme that clears B |
 | R2 | `(a)-[:INDUCES]->(e)<-[:SUBSTRATE_OF]-(b)` | A speeds up clearance of B, so B may stop working |
-| R3 | 2 or more list items inhibit the same enzyme of B | Stacked inhibitors |
+| R3 | 2 or more list items inhibit the same enzyme of B | Stacked blockers |
 | R4 | Every enzyme that clears B is inhibited by something else on the list | **Blocked escape route** |
-| R5 | `(a)-[:INTERACTS_WITH]-(b)` | Direct pair from DDInter, shown beside the mechanism |
+| R5 | `(a)-[:INTERACTS_WITH]-(b)` | A pair that DDInter lists directly, shown beside the mechanism |
 
 Severity is inhibitor strength × substrate sensitivity (FDA definitions), raised to the DDInter level when DDInter also lists the pair.
 
-Try the four one-click examples on the home page. "Blood thinner, blocked routes" shows R4: warfarin is cleared by CYP2C9, CYP1A2 and CYP3A4, and fluconazole plus ciprofloxacin block all three.
+**Try it in 30 seconds.** Open the live demo. A blood-thinner example is already loaded, so the graph shows its paths lit and the warnings sit directly below. Open the first warning ("Every way the body clears warfarin is blocked"), click "Show Cypher", then click any dot in the graph to add it to the list. The header link "Complete graph" opens the whole graph on its own page.
 
 ## How it uses Relate
 
-- **Mode: single file.** `data/medpath.rl` is one portable, committed store holding the whole curated graph. You can open it with `relate -d data/medpath.rl`, serve it to an agent, or rebuild it from the CSVs.
-- **Why this mode.** One file is easy to commit, inspect and hand to an agent. The browser app loads a seed exported from the same CSVs, so both share one source of truth.
-- **Browser.** `@relate/relate-wasm` runs in-memory in a dedicated Web Worker (`src/workers/medpath.worker.ts`). It replays `public/seed.json` (the Cypher statements the ETL ran) and writes your list as a `(:MedList)-[:TAKES]->(:Drug)` subgraph at runtime. The WASM build cannot open a `.rl` file directly, which is why the seed exists. Your list stays on your device (it is also saved in `localStorage`). There is no server and no API key.
-- **Agents.** `relate serve --database data/medpath.rl --mcp 7475` exposes the same graph over MCP. See [`mcp/README.md`](mcp/README.md).
-- **What the graph models.** `Drug {id, name, synonyms, kind}` (kind: drug, food, supplement, exposure), `Enzyme`, `AtcClass`, `MedList`; relationships `SUBSTRATE_OF`, `INHIBITS`, `INDUCES` (each with strength or sensitivity, source and source URL), `INTERACTS_WITH {level}`, `IN_CLASS`, `TAKES`.
-- **Cypher features used.** Multi-hop pattern matching, `EXISTS { MATCH ... }` subqueries and `all()` for R4's set coverage, `UNWIND`/`MERGE` writes, `collect` with map projections, `CASE`.
+- **Mode: single file.** The whole curated graph is one committed file, `data/medpath.rl`.
+- **Why this mode.** One file is easy to commit, inspect with `relate -d data/medpath.rl`, and hand to an agent over MCP. Judges can open it without installing a server.
+- **What the graph models.** `Drug {id, name, synonyms, kind}` (kind: drug, food, supplement or exposure), `Enzyme`, `AtcClass` and `MedList`. Relationships: `SUBSTRATE_OF {sensitivity}`, `INHIBITS {strength}`, `INDUCES {strength}` (each with source and source URL), `INTERACTS_WITH {level}`, `IN_CLASS` and `TAKES`.
+
+Relate does the reasoning, not just the storage. Every warning is a path that a Cypher query returns, and the app only collects the list and presents the result. The same queries (`queries/*.cypher`) run in the browser, in the Python tests and over MCP.
+
+- **In the browser.** `@relate/relate-wasm` runs in a Web Worker (`src/workers/medpath.worker.ts`). The WASM build opens an in-memory database, not a `.rl` file, so the worker replays `public/seed.json`, the Cypher statements the ETL used to build the same graph. Your list is written as a `(:MedList)-[:TAKES]->(:Drug)` subgraph at runtime and never leaves your device. There is no server and no API key.
+- **For agents.** `relate serve --database data/medpath.rl --mcp 7475` exposes the same graph over MCP (`get_schema`, `read_cypher`). See [`mcp/README.md`](mcp/README.md). `node tests/mcp_smoke.mjs` starts the server and calls it.
+- **Cypher used.** Multi-hop pattern matching, `EXISTS { MATCH ... }` subqueries and `all()` for R4's set coverage, `UNWIND` writes, `collect` with map projections, `CASE`.
+
+### The graph
+
+![The complete MedPath graph in Relate: 188 medicines, supplements and foods around the 7 liver enzymes that clear them, joined by 272 enzyme edges and 4,764 DDInter drug pairs](docs/graph.png)
+
+Each dot is a medicine, supplement or food. Each of the 7 pills is a liver enzyme. A red line means the item **blocks** the enzyme, an amber line means it **speeds it up**, and a dashed line means the enzyme **clears** the item. The purple haze is the 4,764 DDInter drug-pair edges between these medicines (the store holds 5,538 in total; the rest involve drugs with no enzyme data). ATC classes are stored too but not drawn. The app draws this on its own page, `/graph`, so the main page stays fast.
+
+With a list, its edges light up, and the answer sits directly below the graph:
+
+![The graph with a blood-thinner list lit up: warfarin, fluconazole, ciprofloxacin, metoprolol and paroxetine](docs/graph-warfarin.png)
+
+![The answer: a verdict, who is affected, and the path from fluconazole and ciprofloxacin through three enzymes to warfarin](docs/answer.png)
 
 ## Setup and run
 
@@ -72,7 +84,7 @@ bun run test       # app tests
 Rebuild the data from source (needs Python 3.10+ and `pip install relate-db pandas`):
 
 ```sh
-python etl/fetch_fda.py           # (optional, network) FDA CYP table -> data/raw/fda_cyp_table.csv
+python etl/fetch_fda.py            # (optional, network) FDA CYP table -> data/raw/fda_cyp_table.csv
 python etl/enrich_rxnav.py         # (optional, network) ATC class and brand names -> data/raw/rxnav_cache.json
 python etl/import_fda.py           # FDA table + curated catalog -> data/raw/drug_catalog.csv and fda_selected_edges.csv
 python data/raw/fetch_sources.py   # (optional, network) download DDInter CSV splits (once)
@@ -85,36 +97,50 @@ node tests/mcp_smoke.mjs           # serve the store over MCP and call read_cyph
 
 You do not need to run any of this to use the app: the curated CSVs, the store and the seed are committed.
 
-## Deploy
-The app is a TanStack Start site. The Relate graph runs in the visitor's browser, so the server only serves files and needs no database, secrets or API keys. The `Dockerfile` builds a self-contained Node server (`NITRO_PRESET=node-server`) and listens on port 8080. On [Northflank](https://northflank.com), create a combined service from this repository, choose the Dockerfile build, and expose port 8080 publicly. Locally:
+To look at the store directly:
+
+```sh
+relate -d data/medpath.rl "MATCH (a:Drug {id:'clarithromycin'})-[i:INHIBITS]->(e:Enzyme)<-[s:SUBSTRATE_OF]-(b:Drug {id:'simvastatin'}) RETURN a.name, e.name, b.name, i.strength"
+```
+
+### Deploy
+
+The app is a TanStack Start site. The Relate graph runs in the visitor's browser, so the server only serves files and needs no database, secrets or API keys. The `Dockerfile` builds a self-contained Node server (`NITRO_PRESET=node-server`) on port 8080. On [Northflank](https://northflank.com), create a combined service from this repository, choose the Dockerfile build and expose port 8080. Locally:
+
 ```sh
 NITRO_PRESET=node-server bun run build
 PORT=3000 node .output/server/index.mjs
 ```
-The default `bun run build` targets Cloudflare Workers (the Lovable setup).
+
+The default `bun run build` targets Cloudflare Workers (the Lovable setup). The 7 MB WebAssembly file is also shipped as a 2.6 MB gzip copy (`scripts/compress-wasm.mjs`), because many hosts do not compress `.wasm`.
+
 ## Where the data lives
 
 | Path | What |
 |---|---|
+| `data/medpath.rl` | **The persistent Relate store** (single file, committed) |
+| `public/seed.json` | The same graph as Cypher statements, loaded in the browser |
+| `public/graph-layout.json` | Fixed positions for the graph drawing (`etl/layout.py`) |
+| `queries/*.cypher` | R1 to R5, alternatives, search, list writes and the graph views. The app and the tests run these exact files |
 | `data/raw/fda_cyp_table.csv` | Every CYP edge in the FDA table (259 edges, 191 substances), parsed by `etl/fetch_fda.py` |
 | `data/raw/drug_catalog_curated.csv` | Hand-made names, synonyms and ATC classes for the first 77 items |
 | `data/raw/rxnav_cache.json` | ATC class and brand names for the rest, from the NLM RxNav API |
 | `data/raw/label_routes.csv` | Extra clearance routes from drug labels (the FDA table lists one route per drug) |
 | `data/raw/drug_catalog.csv`, `fda_selected_edges.csv` | Generated by `etl/import_fda.py`, then loaded by `build_graph.py` |
 | `data/curated/*.csv` | Cleaned edges that the ETL loads |
-| `data/medpath.rl` | The persistent Relate store |
-| `public/seed.json` | The same graph as Cypher statements, loaded in the browser |
-| `public/graph-layout.json` | Fixed positions for the graph drawing (`etl/layout.py`) |
 | `docs/*.png` | Screenshots of the app used in this README |
-| `queries/*.cypher` | R1–R5, alternatives, search and list writes. The app and the tests run these exact files |
 
 ## Measured result
-`eval/validate.py` compares what the graph predicts with DDInter (full output in [`eval/results.md`](eval/results.md)). The graph has 204 items, 6,002 relationships and 272 FDA or label enzyme edges.
+
+`eval/validate.py` compares what the graph predicts with DDInter (full output in [`eval/results.md`](eval/results.md)). The graph has 204 items, 6,002 relationships and 272 enzyme edges (250 from the FDA table, 22 from drug labels).
+
 - **Strongest predictions hold up.** Of the **1,203** high-severity drug pairs the graph predicts through an enzyme and that DDInter could list, DDInter rates **924 (77%)** Major or Moderate.
 - **Overall precision proxy.** Of the **2,295** moderate-or-high predictions that DDInter's download can contain, **1,557 (68%)** are listed. DDInter's download only has pairs where one drug is in ATC class A, B, D, H, L, P, R or V, so a missing pair elsewhere (for example itraconazole + midazolam) is not evidence against the graph. Counting every pair, the figure is 46%.
 - **Explanations.** Where both drugs have FDA enzyme data, the graph explains **1,806 of 4,764** DDInter pairs (38%), and **750 of 1,558** Major pairs (48%). The rest involve mechanisms outside a CYP-only graph, such as pharmacodynamic effects and transporters.
 - **Patterns a pair table cannot express.** **112** stacked-inhibitor groups (R3) and **15** blocked-escape-route victims (R4). For **11** of them (warfarin, aripiprazole, donepezil, duloxetine, haloperidol, olanzapine, repaglinide, risperidone, tramadol, zolpidem, eliglustat) no single item blocks every route, so it takes two or more together.
-R4 counts only moderate or strong inhibitors as "blocking" a route; weak inhibitors are ignored.
+
+R4 counts only moderate or strong inhibitors as "blocking" a route; weak inhibitors are ignored. Tests: 9 rule tests (`tests/test_rules.py`, including clarithromycin + simvastatin and the warfarin and duloxetine blocked routes), a WASM smoke test and an MCP smoke test.
+
 ## Limits and out of scope
 
 - Coverage: 204 medicines, supplements and foods and 7 CYP enzymes (1A2, 2B6, 2C8, 2C9, 2C19, 2D6, 3A4). Fixed-dose combinations and research probe substrates in the FDA table are skipped.
@@ -127,7 +153,7 @@ R4 counts only moderate or strong inhibitors as "blocking" a route; weak inhibit
 ## Statement of tools
 
 - **Relate capabilities:** embedded graph store (`.rl` single file), Python client `relate-db`, `@relate/relate-wasm` in a Web Worker, Cypher, `relate serve --mcp`.
-- **Third-party tools:** TanStack Start, React, Tailwind CSS, Vite, pandas, Bun.
+- **Third-party tools:** TanStack Start, React, Tailwind CSS, Vite, pandas, Bun, Northflank (hosting).
 - **Data sources:** [FDA substrates, inhibitors and inducers table](https://www.fda.gov/drugs/drug-interactions-labeling/drug-development-and-drug-interactions-table-substrates-inhibitors-and-inducers), [FDA examples of CYP interactions](https://www.fda.gov/drugs/drug-interactions-labeling/healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems), [NLM RxNav / RxClass](https://lhncbc.nlm.nih.gov/RxNav/) (ATC classes and brand names), [DailyMed drug labels](https://dailymed.nlm.nih.gov/) (extra clearance routes), [DDInter](https://ddinter.scbdd.com) (CC BY-NC-SA 4.0).
 - **AI tools used:** the project scaffold came from Lovable, and Kiro (an AI coding agent) wrote and edited code and docs. The author reviewed the output and the data.
 - **Reused code:** the UI primitives in `src/components/ui` are shadcn/ui components generated by the Lovable scaffold. All other work is dated after Nov 11.
