@@ -6,9 +6,9 @@
 
 > **Informational only, not medical advice.** No warning does not mean a combination is safe. Ask your pharmacist or doctor.
 
-**complete graph relate we used to test our app**
+> **Full Relate graph (`204` substances, `272` enzyme edges, `6,002` relationships)**
 
-> ![Full graph from relate](docs/full-graph.png)
+> ![Full MedPath graph stored in data/medpath.rl](docs/full-graph.png)
 > ![The first screen of the demo: the graph with an example list lit up, the verdict above it and the search box on the left](docs/first-screen.png)
 
 ## Use case
