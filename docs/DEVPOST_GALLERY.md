@@ -2,15 +2,15 @@
 
 All seven images are in `docs/gallery/`. They are 2400 × 1600 PNG (3:2, the ratio Devpost crops best), each under 2 MB, and were captured from the live site. Upload them in this order. Devpost uses the first image as the project thumbnail, so the complete graph goes first.
 
-| # | File | Caption (paste into the Devpost caption box) |
+| # | File | Caption (3 to 10 words) |
 |---|---|---|
-| 1 | `01-complete-graph.png` | The complete MedPath graph, read from a Relate store: 188 medicines, supplements and foods around the 7 liver enzymes that clear them, with 272 enzyme edges and 4,764 DDInter drug pairs in purple. |
-| 2 | `02-first-screen.png` | The first screen of the demo. A blood-thinner example is already loaded, so its paths are lit in the graph, and the search box is ready for your own list. |
-| 3 | `03-verdict-and-warnings.png` | The verdict and who is affected, then the ranked warnings. Each warning has a severity, a plain-English sentence and its sources. MedPath never tells anyone to stop a medicine. |
-| 4 | `04-path-and-pharmacist-sentence.png` | The blocked escape route: warfarin is cleared by three liver enzymes, and fluconazole and ciprofloxacin block all three together. The path is drawn, with a ready sentence to say to the pharmacist. |
-| 5 | `05-cypher-behind-every-warning.png` | Every warning shows the Cypher that found it. This is the blocked escape route query, which uses EXISTS and all() over the enzymes that clear the drug. |
-| 6 | `06-why-relate.png` | How MedPath uses Relate: a single-file store, the WebAssembly build in the browser so a medicine list never leaves the device, and an MCP server for AI agents. |
-| 7 | `07-how-it-works.png` | How it works: five Cypher rules, from a blocked enzyme (R1) to the blocked escape route (R4), explained in plain words. |
+| 1 | `01-complete-graph.png` | The complete graph, read from Relate |
+| 2 | `02-first-screen.png` | First screen: graph with example list lit |
+| 3 | `03-verdict-and-warnings.png` | Verdict and ranked warnings |
+| 4 | `04-path-and-pharmacist-sentence.png` | Warfarin's three exits blocked, with pharmacist sentence |
+| 5 | `05-cypher-behind-every-warning.png` | The Cypher behind every warning |
+| 6 | `06-why-relate.png` | Why Relate: single file, browser, MCP |
+| 7 | `07-how-it-works.png` | How it works: five Cypher rules |
 
 ## Short alt text, if a field asks for it
 
