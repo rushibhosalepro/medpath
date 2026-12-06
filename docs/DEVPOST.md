@@ -36,6 +36,13 @@ Medicines, supplements and foods are nodes. Liver enzymes are nodes. Three relat
 ### How it uses Relate (mode: single file)
 We chose the **single file** mode. The whole curated graph is one committed file, `data/medpath.rl`, which judges can open with `relate -d data/medpath.rl`, which can be served to an agent, and which can be rebuilt from the CSVs in three commands.
 
+**Why Relate at all.**
+
+- **Embedded.** Relate runs inside the page (WebAssembly), so there is no database server and no API key, and a medicine list never leaves the device. For health data that is the point, not a convenience.
+- **The question is a path.** The hidden interaction is a two-hop path (drug, enzyme, drug) and the blocked escape route is a set check over paths. Both are short Cypher queries, and each warning can show the query that produced it.
+- **One file.** The committed `data/medpath.rl` can be opened, queried and served to an agent by anyone, with the same graph used by the app, the tests and MCP.
+- **Agent-ready.** `relate serve --mcp` gives an AI agent the same explainable paths, with errors and limits meant for agents.
+
 Relate is the reasoning engine, not a place to park data. Every warning is a path that a Cypher query returns. The blocked escape route uses an `EXISTS { MATCH ... }` subquery with `all()` to check that every enzyme that clears a drug is inhibited by something else on the list. The app only collects the list and presents the result.
 
 One graph, three ways in:

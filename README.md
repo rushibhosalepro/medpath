@@ -50,6 +50,13 @@ Severity is inhibitor strength × substrate sensitivity (FDA definitions), raise
 
 - **Mode: single file.** The whole curated graph is one committed file, `data/medpath.rl`.
 - **Why this mode.** One file is easy to commit, inspect with `relate -d data/medpath.rl`, and hand to an agent over MCP. Judges can open it without installing a server.
+**Why Relate at all.**
+
+- **Embedded.** Relate runs inside the page (WebAssembly), so there is no database server and no API key, and a medicine list never leaves the device. For health data that is the point, not a convenience.
+- **The question is a path.** The hidden interaction is a two-hop path (drug, enzyme, drug) and the blocked escape route is a set check over paths. Both are short Cypher queries, and each warning can show the query that produced it.
+- **One file.** The committed `data/medpath.rl` can be opened, queried and served to an agent by anyone, with the same graph used by the app, the tests and MCP.
+- **Agent-ready.** `relate serve --mcp` gives an AI agent the same explainable paths, with errors and limits meant for agents.
+
 - **What the graph models.** `Drug {id, name, synonyms, kind}` (kind: drug, food, supplement or exposure), `Enzyme`, `AtcClass` and `MedList`. Relationships: `SUBSTRATE_OF {sensitivity}`, `INHIBITS {strength}`, `INDUCES {strength}` (each with source and source URL), `INTERACTS_WITH {level}`, `IN_CLASS` and `TAKES`.
 
 Relate does the reasoning, not just the storage. Every warning is a path that a Cypher query returns, and the app only collects the list and presents the result. The same queries (`queries/*.cypher`) run in the browser, in the Python tests and over MCP.
