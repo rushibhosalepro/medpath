@@ -21,6 +21,7 @@ const RULE_LABEL: Record<Finding["rule"], string> = {
 
 function sourceLabel(url: string): string {
   if (url.includes("ddinter")) return "DDInter";
+  if (url.includes("dailymed")) return "Drug label (DailyMed)";
   if (url.includes("healthcare-professionals")) return "FDA: CYP examples";
   if (url.includes("fda.gov")) return "FDA: substrates and inducers";
   return url;

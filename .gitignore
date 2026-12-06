@@ -33,3 +33,5 @@ dist-ssr
 
 # DDInter raw splits (re-download with data/raw/fetch_sources.py)
 data/raw/ddinter/
+
+__pycache__/

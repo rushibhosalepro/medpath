@@ -1,0 +1,78 @@
+id,name,synonyms,kind,atc_code,atc_name,ddinter_id
+clarithromycin,Clarithromycin,Biaxin|Klacid,drug,J01FA09,Macrolides,DDInter393
+erythromycin,Erythromycin,Ery-Tab|E.E.S.,drug,J01FA01,Macrolides,DDInter670
+simvastatin,Simvastatin,Zocor,drug,C10AA,HMG-CoA reductase inhibitors,DDInter1675
+atorvastatin,Atorvastatin,Lipitor,drug,C10AA,HMG-CoA reductase inhibitors,
+rosuvastatin,Rosuvastatin,Crestor,drug,C10AA,HMG-CoA reductase inhibitors,
+pravastatin,Pravastatin,Pravachol,drug,C10AA,HMG-CoA reductase inhibitors,
+diltiazem,Diltiazem,Cardizem|Tiazac,drug,C08DB,Diltiazem derivatives,DDInter561
+verapamil,Verapamil,Calan|Verelan,drug,C08DA,Verapamil derivatives,
+fluconazole,Fluconazole,Diflucan,drug,J02AC,Triazole antifungals,DDInter743
+ketoconazole,Ketoconazole,Nizoral,drug,J02AB,Imidazole antifungals,DDInter1008
+ciprofloxacin,Ciprofloxacin,Cipro,drug,J01MA,Fluoroquinolones,DDInter384
+warfarin,Warfarin,Coumadin|Jantoven,drug,B01AA,Vitamin K antagonists,DDInter1951
+tizanidine,Tizanidine,Zanaflex,drug,M03BX,Other centrally acting muscle relaxants,DDInter1821
+metoprolol,Metoprolol,Lopressor|Toprol XL,drug,C07AB,Selective beta blockers,DDInter1200
+codeine,Codeine,Codeine phosphate,drug,R05DA,Opium alkaloids and derivatives,DDInter429
+alprazolam,Alprazolam,Xanax,drug,N05BA,Benzodiazepine derivatives,DDInter54
+midazolam,Midazolam,Versed,drug,N05CD,Benzodiazepine derivatives,DDInter1212
+oxycodone,Oxycodone,OxyContin|Roxicodone,drug,N02AA,Natural opium alkaloids,DDInter1366
+paroxetine,Paroxetine,Paxil|Seroxat,drug,N06AB,Selective serotonin reuptake inhibitors,DDInter1397
+fluoxetine,Fluoxetine,Prozac,drug,N06AB,Selective serotonin reuptake inhibitors,
+bupropion,Bupropion,Wellbutrin|Zyban,drug,N06AX,Other antidepressants,DDInter252
+carbamazepine,Carbamazepine,Tegretol,drug,N03AF,Carboxamide derivatives,DDInter293
+phenytoin,Phenytoin,Dilantin,drug,N03AB,Hydantoin derivatives,
+rifampin,Rifampin,Rifampicin|Rifadin,drug,J04AB,Rifamycins,
+omeprazole,Omeprazole,Prilosec|Losec,drug,A02BC,Proton pump inhibitors,DDInter1340
+clopidogrel,Clopidogrel,Plavix,drug,B01AC,Platelet aggregation inhibitors,DDInter413
+tacrolimus,Tacrolimus,Prograf,drug,L04AD,Calcineurin inhibitors,
+cyclosporine,Cyclosporine,Ciclosporin|Neoral,drug,L04AD,Calcineurin inhibitors,
+olanzapine,Olanzapine,Zyprexa,drug,N05AH,Diazepines oxazepines thiazepines and oxepines,
+theophylline,Theophylline,Theo-24,drug,R03DA,Xanthines,
+grapefruit_juice,Grapefruit juice,Grapefruit|GFJ,food,,,
+st_johns_wort,St. John's wort,St John's wort|Saint John's wort|Hypericum perforatum,supplement,,,
+curcumin,Curcumin,Turmeric extract,supplement,,,
+diosmin,Diosmin,Citrus flavonoid,supplement,,,
+tobacco_smoke,Tobacco smoke,Tobacco|Smoking|Cigarette smoke,exposure,,,
+amiodarone,Amiodarone,Cordarone|Pacerone,drug,C01BD,Antiarrhythmics,
+aripiprazole,Aripiprazole,Abilify,drug,N05AX,Other antipsychotics,
+caffeine,Caffeine,Coffee|Tea,food,N06BC,Xanthine derivatives,
+sertraline,Sertraline,Zoloft,drug,N06AB,Selective serotonin reuptake inhibitors,
+rifabutin,Rifabutin,Mycobutin,drug,J04AB,Rifamycins,
+lovastatin,Lovastatin,Mevacor,drug,C10AA,HMG-CoA reductase inhibitors,
+triazolam,Triazolam,Halcion,drug,N05CD,Benzodiazepine derivatives,
+buspirone,Buspirone,Buspar,drug,N05BE,Azaspirodecanedione derivatives,
+amlodipine,Amlodipine,Norvasc,drug,C08CA,Dihydropyridine derivatives,
+sildenafil,Sildenafil,Viagra|Revatio,drug,G04BE,Drugs used in erectile dysfunction,
+zolpidem,Zolpidem,Ambien,drug,N05CF,Benzodiazepine related drugs,
+quetiapine,Quetiapine,Seroquel,drug,N05AH,Diazepines oxazepines thiazepines and oxepines,
+apixaban,Apixaban,Eliquis,drug,B01AF,Direct factor Xa inhibitors,
+rivaroxaban,Rivaroxaban,Xarelto,drug,B01AF,Direct factor Xa inhibitors,
+diazepam,Diazepam,Valium,drug,N05BA,Benzodiazepine derivatives,
+citalopram,Citalopram,Celexa,drug,N06AB,Selective serotonin reuptake inhibitors,
+escitalopram,Escitalopram,Lexapro,drug,N06AB,Selective serotonin reuptake inhibitors,
+celecoxib,Celecoxib,Celebrex,drug,M01AH,Coxibs,
+glimepiride,Glimepiride,Amaryl,drug,A10BB,Sulfonylureas,
+glipizide,Glipizide,Glucotrol,drug,A10BB,Sulfonylureas,
+losartan,Losartan,Cozaar,drug,C09CA,Angiotensin II receptor blockers (ARBs) plain,
+ibuprofen,Ibuprofen,Advil|Motrin,drug,M01AE,Propionic acid derivatives,
+diclofenac,Diclofenac,Voltaren,drug,M01AB,Acetic acid derivatives and related substances,
+amitriptyline,Amitriptyline,Elavil,drug,N06AA,Non-selective monoamine reuptake inhibitors,
+nortriptyline,Nortriptyline,Pamelor,drug,N06AA,Non-selective monoamine reuptake inhibitors,
+venlafaxine,Venlafaxine,Effexor,drug,N06AX,Other antidepressants,
+duloxetine,Duloxetine,Cymbalta,drug,N06AX,Other antidepressants,
+tramadol,Tramadol,Ultram,drug,N02AX,Other opioids,
+carvedilol,Carvedilol,Coreg,drug,C07AG,Alpha and beta blocking agents,
+risperidone,Risperidone,Risperdal,drug,N05AX,Other antipsychotics,
+haloperidol,Haloperidol,Haldol,drug,N05AD,Butyrophenone derivatives,
+clozapine,Clozapine,Clozaril,drug,N05AH,Diazepines oxazepines thiazepines and oxepines,
+donepezil,Donepezil,Aricept,drug,N06DA,Anticholinesterases,
+tamoxifen,Tamoxifen,Nolvadex,drug,L02BA,Anti-estrogens,
+dextromethorphan,Dextromethorphan,Delsym,drug,R05DA,Opium alkaloids and derivatives,
+melatonin,Melatonin,,supplement,,,
+fluvoxamine,Fluvoxamine,Luvox,drug,N06AB,Selective serotonin reuptake inhibitors,
+itraconazole,Itraconazole,Sporanox,drug,J02AC,Triazole antifungals,
+terbinafine,Terbinafine,Lamisil,drug,D01BA,Antifungals for systemic use,
+gemfibrozil,Gemfibrozil,Lopid,drug,C10AB,Fibrates,
+repaglinide,Repaglinide,Prandin,drug,A10BX,Other blood glucose lowering drugs excl. insulins,
+pioglitazone,Pioglitazone,Actos,drug,A10BG,Thiazolidinediones,

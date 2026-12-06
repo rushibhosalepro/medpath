@@ -1,13 +1,13 @@
 MATCH (l:MedList {id: $listId})-[:TAKES]->(b:Drug)-[:SUBSTRATE_OF]->(e:Enzyme)
 WITH l, b, collect(DISTINCT e) AS routes
 WHERE size(routes) > 1 AND all(e IN routes WHERE EXISTS {
-  MATCH (l)-[:TAKES]->(x:Drug)-[:INHIBITS]->(e)
-  WHERE x.id <> b.id
+  MATCH (l)-[:TAKES]->(x:Drug)-[i:INHIBITS]->(e)
+  WHERE x.id <> b.id AND i.score >= 2
 })
 UNWIND routes AS e
 MATCH (b)-[s:SUBSTRATE_OF]->(e)
 MATCH (l)-[:TAKES]->(x:Drug)-[i:INHIBITS]->(e)
-WHERE x.id <> b.id
+WHERE x.id <> b.id AND i.score >= 2
 WITH b, routes, collect(DISTINCT {
   id: x.id,
   name: x.name,

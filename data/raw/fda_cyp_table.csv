@@ -1,0 +1,260 @@
+drug,role,enzyme,level
+abiraterone,inhibitor,CYP2D6,moderate
+acyclovir,inhibitor,CYP1A2,weak
+alfentanil,substrate,CYP3A4,sensitive
+allopurinol,inhibitor,CYP1A2,weak
+alosetron,substrate,CYP1A2,sensitive
+alprazolam,substrate,CYP3A4,moderate sensitive
+amiodarone,inhibitor,CYP2C9,moderate
+amiodarone,inhibitor,CYP2D6,weak
+amiodarone,inhibitor,CYP3A4,weak
+apalutamide,inducer,CYP2C19,moderate
+apalutamide,inducer,CYP2C9,weak
+apalutamide,inducer,CYP3A4,strong
+aprepitant,inducer,CYP2C9,weak
+aprepitant,inhibitor,CYP3A4,moderate
+aprepitant,substrate,CYP3A4,moderate sensitive
+armodafinil,inducer,CYP3A4,weak
+atomoxetine,substrate,CYP2D6,sensitive
+atorvastatin,substrate,CYP3A4,moderate
+avanafil,substrate,CYP3A4,sensitive
+bosentan,inducer,CYP3A4,moderate
+budesonide,substrate,CYP3A4,sensitive
+bupropion,inhibitor,CYP2D6,strong
+bupropion,substrate,CYP2B6,sensitive
+buspirone,substrate,CYP3A4,sensitive
+caffeine,substrate,CYP1A2,sensitive
+carbamazepine,inducer,CYP2B6,strong
+carbamazepine,inducer,CYP2C9,weak
+carbamazepine,inducer,CYP3A4,strong
+celecoxib,inhibitor,CYP2D6,weak
+celecoxib,substrate,CYP2C9,sensitive
+cenobamate,inducer,CYP3A4,moderate
+cenobamate,inhibitor,CYP2C19,moderate
+ceritinib,inhibitor,CYP2C9,weak
+ceritinib,inhibitor,CYP3A4,strong
+chlorzoxazone,inhibitor,CYP3A4,weak
+cilostazol,inhibitor,CYP3A4,weak
+cimetidine,inhibitor,CYP1A2,weak
+cimetidine,inhibitor,CYP2D6,weak
+cimetidine,inhibitor,CYP3A4,weak
+cinacalcet,inhibitor,CYP2D6,moderate
+ciprofloxacin,inhibitor,CYP1A2,moderate
+ciprofloxacin,inhibitor,CYP3A4,moderate
+clarithromycin,inhibitor,CYP3A4,strong
+clobazam,inhibitor,CYP2D6,weak
+clopidogrel,inhibitor,CYP2B6,weak
+clopidogrel,inhibitor,CYP2C8,moderate
+clotrimazole,inhibitor,CYP3A4,weak
+clozapine,substrate,CYP1A2,moderate sensitive
+cobicistat,inhibitor,CYP2D6,weak
+cobicistat,inhibitor,CYP3A4,strong
+colchicine,substrate,CYP3A4,moderate sensitive
+conivaptan,inhibitor,CYP3A4,moderate
+conivaptan,substrate,CYP3A4,sensitive
+crizotinib,inhibitor,CYP3A4,moderate
+cyclosporine,inhibitor,CYP3A4,weak
+dabrafenib,inducer,CYP2C9,weak
+dabrafenib,inducer,CYP3A4,moderate
+darifenacin,substrate,CYP3A4,sensitive
+darunavir,substrate,CYP3A4,sensitive
+dasatinib,substrate,CYP3A4,sensitive
+deferasirox,inhibitor,CYP2C8,moderate
+desipramine,substrate,CYP2D6,sensitive
+dextromethorphan,substrate,CYP2D6,sensitive
+diazepam,substrate,CYP2C19,moderate sensitive
+diltiazem,inhibitor,CYP3A4,moderate
+diosmin,inhibitor,CYP2C9,weak
+disulfiram,inhibitor,CYP2C9,weak
+dronedarone,inhibitor,CYP3A4,moderate
+dronedarone,substrate,CYP3A4,sensitive
+duloxetine,inhibitor,CYP2D6,moderate
+duloxetine,substrate,CYP1A2,sensitive
+efavirenz,inducer,CYP2B6,moderate
+efavirenz,inducer,CYP2C19,moderate
+efavirenz,inducer,CYP3A4,moderate
+efavirenz,substrate,CYP2B6,moderate sensitive
+elagolix,inducer,CYP3A4,weak
+eletriptan,substrate,CYP3A4,sensitive
+eliglustat,substrate,CYP2D6,sensitive
+eliglustat,substrate,CYP3A4,moderate sensitive
+elvitegravir and ritonavir,inhibitor,CYP3A4,strong
+enzalutamide,inducer,CYP2C19,moderate
+enzalutamide,inducer,CYP2C9,moderate
+enzalutamide,inducer,CYP3A4,strong
+eplerenone,substrate,CYP3A4,sensitive
+erythromycin,inhibitor,CYP3A4,moderate
+escitalopram,inhibitor,CYP2D6,weak
+etravirine,inducer,CYP3A4,moderate
+everolimus,substrate,CYP3A4,sensitive
+felbamate,inhibitor,CYP2C19,moderate
+felodipine,substrate,CYP3A4,sensitive
+fluconazole,inhibitor,CYP2C19,strong
+fluconazole,inhibitor,CYP2C9,moderate
+fluconazole,inhibitor,CYP3A4,moderate
+fluoxetine,inhibitor,CYP2C19,strong
+fluoxetine,inhibitor,CYP2D6,strong
+fluvastatin,inhibitor,CYP2C9,weak
+fluvoxamine,inhibitor,CYP1A2,strong
+fluvoxamine,inhibitor,CYP2C19,strong
+fluvoxamine,inhibitor,CYP2C9,weak
+fluvoxamine,inhibitor,CYP2D6,weak
+fluvoxamine,inhibitor,CYP3A4,weak
+fosaprepitant,inhibitor,CYP3A4,weak
+gemfibrozil,inhibitor,CYP2C8,strong
+glimepiride,substrate,CYP2C9,moderate sensitive
+grapefruit juice,inhibitor,CYP3A4,moderate
+ibrutinib,substrate,CYP3A4,sensitive
+idelalisib,inhibitor,CYP3A4,strong
+imatinib,inhibitor,CYP3A4,moderate
+imipramine,substrate,CYP2D6,moderate sensitive
+indinavir,substrate,CYP3A4,sensitive
+indinavir and ritonavir,inhibitor,CYP3A4,strong
+isavuconazole,inducer,CYP2B6,weak
+isavuconazole,inhibitor,CYP3A4,moderate
+isavuconazole,substrate,CYP3A4,sensitive
+istradefylline,inhibitor,CYP3A4,weak
+itraconazole,inhibitor,CYP3A4,strong
+ivabradine,substrate,CYP3A4,sensitive
+ivacaftor,inhibitor,CYP3A4,weak
+ivosidenib,inducer,CYP3A4,strong
+ketoconazole,inhibitor,CYP3A4,strong
+labetalol,inhibitor,CYP2D6,weak
+lansoprazole,substrate,CYP2C19,moderate sensitive
+lemborexant,inducer,CYP2B6,weak
+lemborexant,substrate,CYP3A4,sensitive
+lomitapide,inhibitor,CYP3A4,weak
+lomitapide,substrate,CYP3A4,sensitive
+Loperamide,substrate,CYP2C8,sensitive
+lopinavir and ritonavir,inhibitor,CYP3A4,strong
+lorcaserin,inhibitor,CYP2D6,moderate
+lorlatinib,inducer,CYP2B6,weak
+lorlatinib,inducer,CYP2C9,weak
+lorlatinib,inducer,CYP3A4,moderate
+lovastatin,substrate,CYP3A4,sensitive
+lumacaftor and ivacaftor,inducer,CYP3A4,strong
+lurasidone,substrate,CYP3A4,sensitive
+maraviroc,substrate,CYP3A4,sensitive
+melatonin,substrate,CYP1A2,sensitive
+methoxsalen,inhibitor,CYP1A2,moderate
+metoprolol,substrate,CYP2D6,moderate sensitive
+mexiletine,inhibitor,CYP1A2,moderate
+miconazole,inhibitor,CYP2C9,moderate
+midazolam,substrate,CYP3A4,sensitive
+mirabegron,inhibitor,CYP2D6,moderate
+mitotane,inducer,CYP3A4,strong
+mobocertinib,inducer,CYP3A4,weak
+mobocertinib,substrate,CYP3A4,sensitive
+modafinil,inducer,CYP3A4,weak
+montelukast,substrate,CYP2C8,moderate sensitive
+naloxegol,substrate,CYP3A4,sensitive
+nebivolol,substrate,CYP2D6,sensitive
+nefazodone,inhibitor,CYP3A4,strong
+nelfinavir,inhibitor,CYP3A4,strong
+nevirapine,inducer,CYP2B6,weak
+nisoldipine,substrate,CYP3A4,sensitive
+nortriptyline,substrate,CYP2D6,moderate sensitive
+omeprazole,inhibitor,CYP2C19,weak
+omeprazole,substrate,CYP2C19,sensitive
+oral contraceptives,inhibitor,CYP1A2,moderate
+paritaprevir and ritonavir and (ombitasvir and/or dasabuvir),inhibitor,CYP3A4,strong
+paroxetine,inhibitor,CYP2D6,strong
+peginterferon alpha-2a,inhibitor,CYP1A2,weak
+perphenazine,substrate,CYP2D6,sensitive
+pexidartinib,inducer,CYP3A4,moderate
+phenobarbital,inducer,CYP3A4,moderate
+phenytoin,inducer,CYP1A2,moderate
+phenytoin,inducer,CYP2C19,moderate
+phenytoin,inducer,CYP3A4,strong
+phenytoin,substrate,CYP2C9,moderate sensitive
+pimozide,substrate,CYP3A4,moderate sensitive
+pioglitazone,substrate,CYP2C8,moderate sensitive
+piperine,inhibitor,CYP1A2,weak
+piperine,inhibitor,CYP2C9,moderate
+pirfenidone,substrate,CYP1A2,moderate sensitive
+Pirtobrutinib,inhibitor,CYP2C19,weak
+Pirtobrutinib,inhibitor,CYP2C8,moderate
+Pirtobrutinib,inhibitor,CYP3A4,weak
+posaconazole,inhibitor,CYP3A4,strong
+primidone,inducer,CYP3A4,moderate
+propafenone,substrate,CYP2D6,moderate sensitive
+propranolol,substrate,CYP2D6,moderate sensitive
+quetiapine,substrate,CYP3A4,sensitive
+quinidine,inhibitor,CYP2D6,strong
+R-venlafaxine,substrate,CYP2D6,sensitive
+rabeprazole,substrate,CYP2C19,moderate sensitive
+ramelteon,substrate,CYP1A2,sensitive
+ranitidine,inhibitor,CYP3A4,weak
+ranolazine,inhibitor,CYP3A4,weak
+repaglinide,substrate,CYP2C8,sensitive
+resmetirom,inhibitor,CYP2C8,weak
+rifampin,inducer,CYP1A2,moderate
+rifampin,inducer,CYP2B6,moderate
+rifampin,inducer,CYP2C19,strong
+rifampin,inducer,CYP2C8,moderate
+rifampin,inducer,CYP2C9,moderate
+rifampin,inducer,CYP3A4,strong
+rilpivirine,substrate,CYP3A4,moderate sensitive
+ritonavir,inducer,CYP2B6,weak
+ritonavir,inducer,CYP2C19,weak
+ritonavir,inducer,CYP2C9,weak
+ritonavir,inhibitor,CYP3A4,strong
+rivaroxaban,substrate,CYP3A4,moderate sensitive
+rolapitant,inhibitor,CYP2D6,moderate
+rosiglitazone,substrate,CYP2C8,moderate sensitive
+rufinamide,inducer,CYP3A4,weak
+S-mephenytoin,substrate,CYP2C19,sensitive
+S-venlafaxine,substrate,CYP2D6,moderate sensitive
+saquinavir,substrate,CYP3A4,sensitive
+saquinavir and ritonavir,inhibitor,CYP3A4,strong
+selexipag,substrate,CYP2C8,sensitive
+Selpercatinib,inhibitor,CYP2C8,moderate
+Selpercatinib,inhibitor,CYP3A4,weak
+sertraline,inhibitor,CYP2D6,weak
+sildenafil,substrate,CYP3A4,sensitive
+simvastatin,substrate,CYP3A4,sensitive
+sirolimus,substrate,CYP3A4,sensitive
+sotorasib,inducer,CYP3A4,moderate
+St. John's wort,inducer,CYP3A4,strong
+tacrolimus,substrate,CYP3A4,sensitive
+tadalafil,substrate,CYP3A4,moderate sensitive
+tasimelteon,substrate,CYP1A2,sensitive
+Tazemetostat,inducer,CYP3A4,weak
+Tazemetostat,inhibitor,CYP2C8,weak
+telithromycin,inhibitor,CYP3A4,strong
+tenofovir,inhibitor,CYP2B6,weak
+terbinafine,inhibitor,CYP2D6,strong
+teriflunomide,inducer,CYP1A2,moderate
+teriflunomide,inhibitor,CYP2C8,moderate
+theophylline,substrate,CYP1A2,moderate sensitive
+ticagrelor,inhibitor,CYP3A4,weak
+ticagrelor,substrate,CYP3A4,sensitive
+ticlopidine,inhibitor,CYP2B6,weak
+ticlopidine,inhibitor,CYP2C19,strong
+tipranavir,substrate,CYP3A4,sensitive
+tipranavir and ritonavir,inhibitor,CYP3A4,strong
+tizanidine,substrate,CYP1A2,sensitive
+tobacco (smoking),inducer,CYP1A2,moderate
+tolbutamide,substrate,CYP2C9,moderate sensitive
+tolterodine,substrate,CYP2D6,sensitive
+tolvaptan,substrate,CYP3A4,sensitive
+tramadol,substrate,CYP2D6,moderate sensitive
+triazolam,substrate,CYP3A4,sensitive
+trimethoprim,inhibitor,CYP2C8,weak
+trimipramine,substrate,CYP2D6,moderate sensitive
+tucatinib,inhibitor,CYP2C8,weak
+tucatinib,inhibitor,CYP3A4,strong
+vardenafil,substrate,CYP3A4,sensitive
+vemurafenib,inducer,CYP3A4,weak
+vemurafenib,inhibitor,CYP1A2,moderate
+vemurafenib,inhibitor,CYP2D6,weak
+venetoclax,substrate,CYP3A4,sensitive
+verapamil,inhibitor,CYP3A4,moderate
+voriconazole,inhibitor,CYP2B6,weak
+voriconazole,inhibitor,CYP2C19,moderate
+voriconazole,inhibitor,CYP2C9,weak
+voriconazole,inhibitor,CYP3A4,strong
+voriconazole,substrate,CYP2C19,moderate sensitive
+warfarin,substrate,CYP2C9,moderate sensitive
+zanubrutinib,inducer,CYP3A4,weak
+zileuton,inhibitor,CYP1A2,weak

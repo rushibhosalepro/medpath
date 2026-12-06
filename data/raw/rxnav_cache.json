@@ -1,0 +1,1244 @@
+{
+ "abiraterone": {
+  "atc_code": "L02BX",
+  "atc_name": "Other hormone antagonists and related agents",
+  "brands": [
+   "Zytiga",
+   "Yonsa",
+   "Abirtega"
+  ]
+ },
+ "acyclovir": {
+  "atc_code": "D06BB",
+  "atc_name": "Antivirals",
+  "brands": [
+   "Sitavig",
+   "Zovirax",
+   "Avaclyr"
+  ]
+ },
+ "alfentanil": {
+  "atc_code": "N01AH",
+  "atc_name": "Opioid anesthetics",
+  "brands": []
+ },
+ "allopurinol": {
+  "atc_code": "M04AA",
+  "atc_name": "Preparations inhibiting uric acid production",
+  "brands": [
+   "Zyloprim",
+   "Aloprim"
+  ]
+ },
+ "alosetron": {
+  "atc_code": "A03AE",
+  "atc_name": "Serotonin receptor antagonists",
+  "brands": []
+ },
+ "alprazolam": {
+  "atc_code": "N05BA",
+  "atc_name": "Benzodiazepine derivatives",
+  "brands": [
+   "Xanax"
+  ]
+ },
+ "amiodarone": {
+  "atc_code": "C01BD",
+  "atc_name": "Antiarrhythmics, class III",
+  "brands": [
+   "Pacerone",
+   "Nexterone"
+  ]
+ },
+ "apalutamide": {
+  "atc_code": "L02BB",
+  "atc_name": "Anti-androgens",
+  "brands": [
+   "Erleada"
+  ]
+ },
+ "aprepitant": {
+  "atc_code": "A04AD",
+  "atc_name": "Other antiemetics",
+  "brands": [
+   "Cinvanti",
+   "Aponvie",
+   "Emend"
+  ]
+ },
+ "armodafinil": {
+  "atc_code": "N06BA",
+  "atc_name": "Centrally acting sympathomimetics",
+  "brands": [
+   "Nuvigil"
+  ]
+ },
+ "atomoxetine": {
+  "atc_code": "N06BA",
+  "atc_name": "Centrally acting sympathomimetics",
+  "brands": []
+ },
+ "atorvastatin": {
+  "atc_code": "C10AA",
+  "atc_name": "HMG CoA reductase inhibitors",
+  "brands": [
+   "Lipitor",
+   "Atorvaliq"
+  ]
+ },
+ "avanafil": {
+  "atc_code": "G04BE",
+  "atc_name": "Drugs used in erectile dysfunction",
+  "brands": [
+   "Stendra"
+  ]
+ },
+ "bosentan": {
+  "atc_code": "C02KX",
+  "atc_name": "Antihypertensives for pulmonary arterial hypertension",
+  "brands": []
+ },
+ "budesonide": {
+  "atc_code": "A07EA",
+  "atc_name": "Corticosteroids acting locally",
+  "brands": [
+   "Uceris",
+   "Entocort",
+   "Pulmicort"
+  ]
+ },
+ "bupropion": {
+  "atc_code": "A08AA",
+  "atc_name": "Centrally acting antiobesity products",
+  "brands": [
+   "Forfivo",
+   "Wellbutrin"
+  ]
+ },
+ "buspirone": {
+  "atc_code": "N05BE",
+  "atc_name": "Azaspirodecanedione derivatives",
+  "brands": [
+   "Buspar",
+   "Bucapsol"
+  ]
+ },
+ "caffeine": {
+  "atc_code": "V04CG",
+  "atc_name": "Tests for gastric secretion",
+  "brands": []
+ },
+ "carbamazepine": {
+  "atc_code": "N03AF",
+  "atc_name": "Carboxamide derivatives",
+  "brands": [
+   "Tegretol",
+   "Epitol",
+   "Carbatrol"
+  ]
+ },
+ "celecoxib": {
+  "atc_code": "L01XX",
+  "atc_name": "Other antineoplastic agents",
+  "brands": [
+   "Celebrex",
+   "Elyxyb",
+   "Vyscoxa"
+  ]
+ },
+ "cenobamate": {
+  "atc_code": "N03AX",
+  "atc_name": "Other antiepileptics",
+  "brands": [
+   "Xcopri"
+  ]
+ },
+ "ceritinib": {
+  "atc_code": "L01ED",
+  "atc_name": "Anaplastic lymphoma kinase (ALK) inhibitors",
+  "brands": [
+   "Zykadia"
+  ]
+ },
+ "chlorzoxazone": {
+  "atc_code": "M03BB",
+  "atc_name": "Oxazol, thiazine, and triazine derivatives",
+  "brands": [
+   "Lorzone"
+  ]
+ },
+ "cilostazol": {
+  "atc_code": "B01AC",
+  "atc_name": "Platelet aggregation inhibitors excl. heparin",
+  "brands": []
+ },
+ "cimetidine": {
+  "atc_code": "A02BA",
+  "atc_name": "H2-receptor antagonists",
+  "brands": [
+   "Tagamet"
+  ]
+ },
+ "cinacalcet": {
+  "atc_code": "H05BX",
+  "atc_name": "Other anti-parathyroid agents",
+  "brands": []
+ },
+ "ciprofloxacin": {
+  "atc_code": "J01MA",
+  "atc_name": "Fluoroquinolones",
+  "brands": []
+ },
+ "clarithromycin": {
+  "atc_code": "J01FA",
+  "atc_name": "Macrolides",
+  "brands": [
+   "Biaxin"
+  ]
+ },
+ "clobazam": {
+  "atc_code": "N05BA",
+  "atc_name": "Benzodiazepine derivatives",
+  "brands": [
+   "Onfi",
+   "Sympazan"
+  ]
+ },
+ "clopidogrel": {
+  "atc_code": "B01AC",
+  "atc_name": "Platelet aggregation inhibitors excl. heparin",
+  "brands": []
+ },
+ "clotrimazole": {
+  "atc_code": "A01AB",
+  "atc_name": "Antiinfectives and antiseptics for local oral treatment",
+  "brands": [
+   "Fungicure Solution",
+   "Dermatin",
+   "Aardora Anti-Fungal Maximum Strength"
+  ]
+ },
+ "clozapine": {
+  "atc_code": "N05AH",
+  "atc_name": "Diazepines, oxazepines, thiazepines and oxepines",
+  "brands": [
+   "Versacloz",
+   "Clozaril"
+  ]
+ },
+ "cobicistat": {
+  "atc_code": "V03AX",
+  "atc_name": "Other therapeutic products",
+  "brands": [
+   "Tybost"
+  ]
+ },
+ "colchicine": {
+  "atc_code": "M04AC",
+  "atc_name": "Preparations with no effect on uric acid metabolism",
+  "brands": [
+   "Mitigare",
+   "Gloperba",
+   "Lodoco"
+  ]
+ },
+ "conivaptan": {
+  "atc_code": "C03XA",
+  "atc_name": "Vasopressin antagonists",
+  "brands": [
+   "Vaprisol"
+  ]
+ },
+ "crizotinib": {
+  "atc_code": "L01ED",
+  "atc_name": "Anaplastic lymphoma kinase (ALK) inhibitors",
+  "brands": [
+   "Xalkori"
+  ]
+ },
+ "cyclosporine": {
+  "atc_code": "L04AD",
+  "atc_name": "Calcineurin inhibitors",
+  "brands": [
+   "Optimmune",
+   "Sandimmune",
+   "Neoral"
+  ]
+ },
+ "dabrafenib": {
+  "atc_code": "L01EC",
+  "atc_name": "B-Raf serine-threonine kinase (BRAF) inhibitors",
+  "brands": [
+   "Tafinlar"
+  ]
+ },
+ "darifenacin": {
+  "atc_code": "G04BD",
+  "atc_name": "Drugs for urinary frequency and incontinence",
+  "brands": [
+   "Enablex"
+  ]
+ },
+ "darunavir": {
+  "atc_code": "J05AE",
+  "atc_name": "Protease inhibitors",
+  "brands": []
+ },
+ "dasatinib": {
+  "atc_code": "L01EA",
+  "atc_name": "BCR-ABL tyrosine kinase inhibitors",
+  "brands": [
+   "Phyrago",
+   "Sprycel"
+  ]
+ },
+ "deferasirox": {
+  "atc_code": "V03AC",
+  "atc_name": "Iron chelating agents",
+  "brands": [
+   "Jadenu",
+   "Exjade"
+  ]
+ },
+ "desipramine": {
+  "atc_code": "N06AA",
+  "atc_name": "Non-selective monoamine reuptake inhibitors",
+  "brands": [
+   "Norpramin"
+  ]
+ },
+ "dextromethorphan": {
+  "atc_code": "N06AX",
+  "atc_name": "Other antidepressants",
+  "brands": [
+   "Delsym"
+  ]
+ },
+ "diazepam": {
+  "atc_code": "N05BA",
+  "atc_name": "Benzodiazepine derivatives",
+  "brands": [
+   "Valium",
+   "Diastat",
+   "Valtoco"
+  ]
+ },
+ "diltiazem": {
+  "atc_code": "C05AE",
+  "atc_name": "Muscle relaxants",
+  "brands": [
+   "Matzim",
+   "Tiadylt",
+   "Cardizem"
+  ]
+ },
+ "diosmin": {
+  "atc_code": "C05CA",
+  "atc_name": "Bioflavonoids",
+  "brands": []
+ },
+ "disulfiram": {
+  "atc_code": "N07BB",
+  "atc_name": "Drugs used in alcohol dependence",
+  "brands": [
+   "Antabuse"
+  ]
+ },
+ "dronedarone": {
+  "atc_code": "C01BD",
+  "atc_name": "Antiarrhythmics, class III",
+  "brands": [
+   "Multaq"
+  ]
+ },
+ "duloxetine": {
+  "atc_code": "N06AX",
+  "atc_name": "Other antidepressants",
+  "brands": []
+ },
+ "efavirenz": {
+  "atc_code": "J05AG",
+  "atc_name": "Non-nucleoside reverse transcriptase inhibitors",
+  "brands": []
+ },
+ "elagolix": {
+  "atc_code": "H01CC",
+  "atc_name": "Anti-gonadotropin-releasing hormones",
+  "brands": [
+   "Orilissa"
+  ]
+ },
+ "eletriptan": {
+  "atc_code": "N02CC",
+  "atc_name": "Selective serotonin (5HT1) agonists",
+  "brands": [
+   "Relpax"
+  ]
+ },
+ "eliglustat": {
+  "atc_code": "A16AX",
+  "atc_name": "Various alimentary tract and metabolism products",
+  "brands": [
+   "Cerdelga"
+  ]
+ },
+ "enzalutamide": {
+  "atc_code": "L02BB",
+  "atc_name": "Anti-androgens",
+  "brands": [
+   "Xtandi"
+  ]
+ },
+ "eplerenone": {
+  "atc_code": "C03DA",
+  "atc_name": "Aldosterone antagonists",
+  "brands": [
+   "Inspra"
+  ]
+ },
+ "erythromycin": {
+  "atc_code": "D10AF",
+  "atc_name": "Antiinfectives for treatment of acne",
+  "brands": [
+   "Erythrocin Stearate"
+  ]
+ },
+ "escitalopram": {
+  "atc_code": "N06AB",
+  "atc_name": "Selective serotonin reuptake inhibitors",
+  "brands": [
+   "Lexapro"
+  ]
+ },
+ "etravirine": {
+  "atc_code": "J05AG",
+  "atc_name": "Non-nucleoside reverse transcriptase inhibitors",
+  "brands": [
+   "Intelence"
+  ]
+ },
+ "everolimus": {
+  "atc_code": "L01EG",
+  "atc_name": "Mammalian target of rapamycin (mTOR) kinase inhibitors",
+  "brands": [
+   "Torpenz",
+   "Yulithira",
+   "Afinitor"
+  ]
+ },
+ "felbamate": {
+  "atc_code": "N03AX",
+  "atc_name": "Other antiepileptics",
+  "brands": [
+   "Felbatol"
+  ]
+ },
+ "felodipine": {
+  "atc_code": "C07FB",
+  "atc_name": "Beta blocking agents and calcium channel blockers",
+  "brands": []
+ },
+ "fluconazole": {
+  "atc_code": "D01AC",
+  "atc_name": "Imidazole and triazole derivatives",
+  "brands": [
+   "Diflucan"
+  ]
+ },
+ "fluoxetine": {
+  "atc_code": "N06AB",
+  "atc_name": "Selective serotonin reuptake inhibitors",
+  "brands": [
+   "RECONCILE"
+  ]
+ },
+ "fluvastatin": {
+  "atc_code": "C10AA",
+  "atc_name": "HMG CoA reductase inhibitors",
+  "brands": [
+   "Lescol"
+  ]
+ },
+ "fluvoxamine": {
+  "atc_code": "N06AB",
+  "atc_name": "Selective serotonin reuptake inhibitors",
+  "brands": []
+ },
+ "fosaprepitant": {
+  "atc_code": "",
+  "atc_name": "",
+  "brands": [
+   "Focinvez",
+   "Navitrux",
+   "Emend Injection"
+  ]
+ },
+ "gemfibrozil": {
+  "atc_code": "C10AB",
+  "atc_name": "Fibrates",
+  "brands": [
+   "Lopid"
+  ]
+ },
+ "glimepiride": {
+  "atc_code": "A10BB",
+  "atc_name": "Sulfonylureas",
+  "brands": []
+ },
+ "grapefruit juice": {
+  "atc_code": "",
+  "atc_name": "",
+  "brands": []
+ },
+ "ibrutinib": {
+  "atc_code": "L01EL",
+  "atc_name": "Bruton's tyrosine kinase (BTK) inhibitors",
+  "brands": [
+   "Imbruvica"
+  ]
+ },
+ "idelalisib": {
+  "atc_code": "L01EM",
+  "atc_name": "Phosphatidylinositol-3-kinase (Pi3K) inhibitors",
+  "brands": [
+   "Zydelig"
+  ]
+ },
+ "imatinib": {
+  "atc_code": "L01EA",
+  "atc_name": "BCR-ABL tyrosine kinase inhibitors",
+  "brands": [
+   "Imkeldi",
+   "Gleevec"
+  ]
+ },
+ "imipramine": {
+  "atc_code": "N06AA",
+  "atc_name": "Non-selective monoamine reuptake inhibitors",
+  "brands": []
+ },
+ "indinavir": {
+  "atc_code": "J05AE",
+  "atc_name": "Protease inhibitors",
+  "brands": []
+ },
+ "isavuconazole": {
+  "atc_code": "J02AC",
+  "atc_name": "Triazole and tetrazole derivatives",
+  "brands": []
+ },
+ "istradefylline": {
+  "atc_code": "N04CX",
+  "atc_name": "Other antiparkinson drugs",
+  "brands": [
+   "Nourianz"
+  ]
+ },
+ "itraconazole": {
+  "atc_code": "J02AC",
+  "atc_name": "Triazole and tetrazole derivatives",
+  "brands": [
+   "Sporanox",
+   "Tolsura"
+  ]
+ },
+ "ivabradine": {
+  "atc_code": "C01EB",
+  "atc_name": "Other cardiac preparations",
+  "brands": []
+ },
+ "ivacaftor": {
+  "atc_code": "R07AX",
+  "atc_name": "Other respiratory system products",
+  "brands": [
+   "Kalydeco"
+  ]
+ },
+ "ivosidenib": {
+  "atc_code": "L01XM",
+  "atc_name": "Isocitrate dehydrogenase (IDH) inhibitors",
+  "brands": [
+   "Tibsovo"
+  ]
+ },
+ "ketoconazole": {
+  "atc_code": "H02CA",
+  "atc_name": "Anticorticosteroids",
+  "brands": [
+   "T8 Keto Flush",
+   "Ketodan",
+   "Nizoral"
+  ]
+ },
+ "labetalol": {
+  "atc_code": "C07AG",
+  "atc_name": "Alpha and beta blocking agents",
+  "brands": [
+   "Trandate"
+  ]
+ },
+ "lansoprazole": {
+  "atc_code": "A02BC",
+  "atc_name": "Proton pump inhibitors",
+  "brands": [
+   "Prevacid"
+  ]
+ },
+ "lemborexant": {
+  "atc_code": "N05CJ",
+  "atc_name": "Orexin receptor antagonists",
+  "brands": [
+   "Dayvigo"
+  ]
+ },
+ "lomitapide": {
+  "atc_code": "C10AX",
+  "atc_name": "Other lipid modifying agents",
+  "brands": []
+ },
+ "loperamide": {
+  "atc_code": "A07DA",
+  "atc_name": "Antipropulsives",
+  "brands": [
+   "Imodium",
+   "Diamode"
+  ]
+ },
+ "lorcaserin": {
+  "atc_code": "A08AA",
+  "atc_name": "Centrally acting antiobesity products",
+  "brands": []
+ },
+ "lorlatinib": {
+  "atc_code": "L01ED",
+  "atc_name": "Anaplastic lymphoma kinase (ALK) inhibitors",
+  "brands": [
+   "Lorbrena"
+  ]
+ },
+ "lovastatin": {
+  "atc_code": "C10AA",
+  "atc_name": "HMG CoA reductase inhibitors",
+  "brands": [
+   "Altoprev"
+  ]
+ },
+ "lurasidone": {
+  "atc_code": "N05AE",
+  "atc_name": "Indole derivatives",
+  "brands": [
+   "Latuda"
+  ]
+ },
+ "maraviroc": {
+  "atc_code": "J05AX",
+  "atc_name": "Other antivirals",
+  "brands": [
+   "Selzentry"
+  ]
+ },
+ "melatonin": {
+  "atc_code": "N05CH",
+  "atc_name": "Melatonin receptor agonists",
+  "brands": []
+ },
+ "methoxsalen": {
+  "atc_code": "D05AD",
+  "atc_name": "Psoralens for topical use",
+  "brands": [
+   "Uvadex"
+  ]
+ },
+ "metoprolol": {
+  "atc_code": "C07FB",
+  "atc_name": "Beta blocking agents and calcium channel blockers",
+  "brands": [
+   "Kapspargo",
+   "Toprol"
+  ]
+ },
+ "mexiletine": {
+  "atc_code": "C01BB",
+  "atc_name": "Antiarrhythmics, class Ib",
+  "brands": []
+ },
+ "miconazole": {
+  "atc_code": "A01AB",
+  "atc_name": "Antiinfectives and antiseptics for local oral treatment",
+  "brands": [
+   "Hongo Killer Ultra",
+   "Inzo",
+   "Femmesil"
+  ]
+ },
+ "midazolam": {
+  "atc_code": "N05CD",
+  "atc_name": "Benzodiazepine derivatives",
+  "brands": []
+ },
+ "mirabegron": {
+  "atc_code": "G04BD",
+  "atc_name": "Drugs for urinary frequency and incontinence",
+  "brands": [
+   "Myrbetriq"
+  ]
+ },
+ "mitotane": {
+  "atc_code": "L01XX",
+  "atc_name": "Other antineoplastic agents",
+  "brands": [
+   "Lysodren"
+  ]
+ },
+ "mobocertinib": {
+  "atc_code": "L01EB",
+  "atc_name": "Epidermal growth factor receptor (EGFR) tyrosine kinase inhibitors",
+  "brands": [
+   "Exkivity"
+  ]
+ },
+ "modafinil": {
+  "atc_code": "N06BA",
+  "atc_name": "Centrally acting sympathomimetics",
+  "brands": [
+   "Provigil"
+  ]
+ },
+ "montelukast": {
+  "atc_code": "R03DC",
+  "atc_name": "Leukotriene receptor antagonists",
+  "brands": [
+   "Singulair"
+  ]
+ },
+ "naloxegol": {
+  "atc_code": "A06AH",
+  "atc_name": "Peripheral opioid receptor antagonists",
+  "brands": [
+   "Movantik"
+  ]
+ },
+ "nebivolol": {
+  "atc_code": "C07AB",
+  "atc_name": "Beta blocking agents, selective",
+  "brands": []
+ },
+ "nefazodone": {
+  "atc_code": "N06AX",
+  "atc_name": "Other antidepressants",
+  "brands": []
+ },
+ "nelfinavir": {
+  "atc_code": "J05AE",
+  "atc_name": "Protease inhibitors",
+  "brands": [
+   "Viracept"
+  ]
+ },
+ "nevirapine": {
+  "atc_code": "J05AG",
+  "atc_name": "Non-nucleoside reverse transcriptase inhibitors",
+  "brands": [
+   "Viramune"
+  ]
+ },
+ "nisoldipine": {
+  "atc_code": "C08CA",
+  "atc_name": "Dihydropyridine derivatives",
+  "brands": [
+   "Sular"
+  ]
+ },
+ "nortriptyline": {
+  "atc_code": "N06AA",
+  "atc_name": "Non-selective monoamine reuptake inhibitors",
+  "brands": []
+ },
+ "omeprazole": {
+  "atc_code": "A02BC",
+  "atc_name": "Proton pump inhibitors",
+  "brands": [
+   "Nexium"
+  ]
+ },
+ "oral contraceptives": {
+  "atc_code": "",
+  "atc_name": "",
+  "brands": []
+ },
+ "paroxetine": {
+  "atc_code": "N06AB",
+  "atc_name": "Selective serotonin reuptake inhibitors",
+  "brands": [
+   "Paxil"
+  ]
+ },
+ "peginterferon alpha-2a": {
+  "atc_code": "",
+  "atc_name": "",
+  "brands": []
+ },
+ "perphenazine": {
+  "atc_code": "N05AB",
+  "atc_name": "Phenothiazines with piperazine structure",
+  "brands": []
+ },
+ "pexidartinib": {
+  "atc_code": "L01EX",
+  "atc_name": "Other protein kinase inhibitors",
+  "brands": [
+   "Turalio"
+  ]
+ },
+ "phenobarbital": {
+  "atc_code": "N03AA",
+  "atc_name": "Barbiturates and derivatives",
+  "brands": [
+   "Sezaby",
+   "Fidoquel"
+  ]
+ },
+ "phenytoin": {
+  "atc_code": "N03AB",
+  "atc_name": "Hydantoin derivatives",
+  "brands": [
+   "Dilantin",
+   "Phenytek"
+  ]
+ },
+ "pimozide": {
+  "atc_code": "N05AG",
+  "atc_name": "Diphenylbutylpiperidine derivatives",
+  "brands": []
+ },
+ "pioglitazone": {
+  "atc_code": "A10BG",
+  "atc_name": "Thiazolidinediones",
+  "brands": []
+ },
+ "piperine": {
+  "atc_code": "",
+  "atc_name": "",
+  "brands": []
+ },
+ "pirfenidone": {
+  "atc_code": "L04AX",
+  "atc_name": "Other immunosuppressants",
+  "brands": [
+   "Esbriet"
+  ]
+ },
+ "pirtobrutinib": {
+  "atc_code": "L01EL",
+  "atc_name": "Bruton's tyrosine kinase (BTK) inhibitors",
+  "brands": [
+   "Jaypirca"
+  ]
+ },
+ "posaconazole": {
+  "atc_code": "J02AC",
+  "atc_name": "Triazole and tetrazole derivatives",
+  "brands": [
+   "Noxafil"
+  ]
+ },
+ "primidone": {
+  "atc_code": "N03AA",
+  "atc_name": "Barbiturates and derivatives",
+  "brands": [
+   "Mysoline"
+  ]
+ },
+ "propafenone": {
+  "atc_code": "C01BC",
+  "atc_name": "Antiarrhythmics, class Ic",
+  "brands": [
+   "Rythmol"
+  ]
+ },
+ "propranolol": {
+  "atc_code": "C07AA",
+  "atc_name": "Beta blocking agents, non-selective",
+  "brands": [
+   "Hemangeol",
+   "Inderal",
+   "InnoPran"
+  ]
+ },
+ "quetiapine": {
+  "atc_code": "N05AH",
+  "atc_name": "Diazepines, oxazepines, thiazepines and oxepines",
+  "brands": [
+   "Seroquel"
+  ]
+ },
+ "quinidine": {
+  "atc_code": "C01BA",
+  "atc_name": "Antiarrhythmics, class Ia",
+  "brands": []
+ },
+ "r-venlafaxine": {
+  "atc_code": "",
+  "atc_name": "",
+  "brands": []
+ },
+ "rabeprazole": {
+  "atc_code": "A02BC",
+  "atc_name": "Proton pump inhibitors",
+  "brands": [
+   "Aciphex"
+  ]
+ },
+ "ramelteon": {
+  "atc_code": "N05CH",
+  "atc_name": "Melatonin receptor agonists",
+  "brands": [
+   "Rozerem"
+  ]
+ },
+ "ranitidine": {
+  "atc_code": "A02BA",
+  "atc_name": "H2-receptor antagonists",
+  "brands": []
+ },
+ "ranolazine": {
+  "atc_code": "C01EB",
+  "atc_name": "Other cardiac preparations",
+  "brands": [
+   "Aspruzyo",
+   "Ranexa"
+  ]
+ },
+ "repaglinide": {
+  "atc_code": "A10BX",
+  "atc_name": "Other blood glucose lowering drugs, excl. insulins",
+  "brands": []
+ },
+ "resmetirom": {
+  "atc_code": "A05BA",
+  "atc_name": "Liver therapy",
+  "brands": [
+   "Rezdiffra"
+  ]
+ },
+ "rifampin": {
+  "atc_code": "J04AB",
+  "atc_name": "Antibiotics",
+  "brands": [
+   "Rifadin"
+  ]
+ },
+ "rilpivirine": {
+  "atc_code": "J05AG",
+  "atc_name": "Non-nucleoside reverse transcriptase inhibitors",
+  "brands": [
+   "Edurant"
+  ]
+ },
+ "ritonavir": {
+  "atc_code": "J05AP",
+  "atc_name": "Antivirals for treatment of HCV infections",
+  "brands": [
+   "Norvir"
+  ]
+ },
+ "rivaroxaban": {
+  "atc_code": "B01AF",
+  "atc_name": "Direct factor Xa inhibitors",
+  "brands": [
+   "Xarelto"
+  ]
+ },
+ "rolapitant": {
+  "atc_code": "A04AD",
+  "atc_name": "Other antiemetics",
+  "brands": [
+   "Varubi"
+  ]
+ },
+ "rosiglitazone": {
+  "atc_code": "A10BG",
+  "atc_name": "Thiazolidinediones",
+  "brands": []
+ },
+ "rufinamide": {
+  "atc_code": "N03AF",
+  "atc_name": "Carboxamide derivatives",
+  "brands": [
+   "Banzel"
+  ]
+ },
+ "s-mephenytoin": {
+  "atc_code": "",
+  "atc_name": "",
+  "brands": []
+ },
+ "s-venlafaxine": {
+  "atc_code": "",
+  "atc_name": "",
+  "brands": []
+ },
+ "saquinavir": {
+  "atc_code": "J05AE",
+  "atc_name": "Protease inhibitors",
+  "brands": []
+ },
+ "selexipag": {
+  "atc_code": "B01AC",
+  "atc_name": "Platelet aggregation inhibitors excl. heparin",
+  "brands": [
+   "Uptravi"
+  ]
+ },
+ "selpercatinib": {
+  "atc_code": "L01EX",
+  "atc_name": "Other protein kinase inhibitors",
+  "brands": [
+   "Retevmo"
+  ]
+ },
+ "sertraline": {
+  "atc_code": "N06AB",
+  "atc_name": "Selective serotonin reuptake inhibitors",
+  "brands": []
+ },
+ "sildenafil": {
+  "atc_code": "G04BE",
+  "atc_name": "Drugs used in erectile dysfunction",
+  "brands": [
+   "Viagra",
+   "Liqrev",
+   "Vybrique"
+  ]
+ },
+ "simvastatin": {
+  "atc_code": "A10BH",
+  "atc_name": "Dipeptidyl peptidase 4 (DPP-4) inhibitors",
+  "brands": [
+   "Flolipid",
+   "Zocor"
+  ]
+ },
+ "sirolimus": {
+  "atc_code": "L01EG",
+  "atc_name": "Mammalian target of rapamycin (mTOR) kinase inhibitors",
+  "brands": [
+   "Rapamune",
+   "Fyarro",
+   "Hyftor"
+  ]
+ },
+ "sotorasib": {
+  "atc_code": "L01XX",
+  "atc_name": "Other antineoplastic agents",
+  "brands": [
+   "Lumakras"
+  ]
+ },
+ "st. john's wort": {
+  "atc_code": "N06AX",
+  "atc_name": "Other antidepressants",
+  "brands": []
+ },
+ "tacrolimus": {
+  "atc_code": "D11AH",
+  "atc_name": "Agents for dermatitis, excluding corticosteroids",
+  "brands": [
+   "Astagraf",
+   "Envarsus",
+   "Prograf"
+  ]
+ },
+ "tadalafil": {
+  "atc_code": "G04CB",
+  "atc_name": "Testosterone-5-alpha reductase inhibitors",
+  "brands": [
+   "Alyq",
+   "Tadliq",
+   "Cialis"
+  ]
+ },
+ "tasimelteon": {
+  "atc_code": "N05CH",
+  "atc_name": "Melatonin receptor agonists",
+  "brands": [
+   "Hetlioz"
+  ]
+ },
+ "tazemetostat": {
+  "atc_code": "L01XX",
+  "atc_name": "Other antineoplastic agents",
+  "brands": [
+   "Tazverik"
+  ]
+ },
+ "telithromycin": {
+  "atc_code": "J01FA",
+  "atc_name": "Macrolides",
+  "brands": []
+ },
+ "tenofovir": {
+  "atc_code": "",
+  "atc_name": "",
+  "brands": []
+ },
+ "terbinafine": {
+  "atc_code": "D01AE",
+  "atc_name": "Other antifungals for topical use",
+  "brands": [
+   "Silka Cream",
+   "Lamisil"
+  ]
+ },
+ "teriflunomide": {
+  "atc_code": "L04AK",
+  "atc_name": "Dihydroorotate dehydrogenase (DHODH) inhibitors",
+  "brands": [
+   "Aubagio"
+  ]
+ },
+ "theophylline": {
+  "atc_code": "R03DA",
+  "atc_name": "Xanthines",
+  "brands": [
+   "Theo-24",
+   "Elixophyllin"
+  ]
+ },
+ "ticagrelor": {
+  "atc_code": "B01AC",
+  "atc_name": "Platelet aggregation inhibitors excl. heparin",
+  "brands": [
+   "Brilinta"
+  ]
+ },
+ "ticlopidine": {
+  "atc_code": "B01AC",
+  "atc_name": "Platelet aggregation inhibitors excl. heparin",
+  "brands": []
+ },
+ "tipranavir": {
+  "atc_code": "J05AE",
+  "atc_name": "Protease inhibitors",
+  "brands": [
+   "Aptivus"
+  ]
+ },
+ "tizanidine": {
+  "atc_code": "M03BX",
+  "atc_name": "Other centrally acting agents",
+  "brands": []
+ },
+ "tolbutamide": {
+  "atc_code": "A10BB",
+  "atc_name": "Sulfonylureas",
+  "brands": []
+ },
+ "tolterodine": {
+  "atc_code": "G04BD",
+  "atc_name": "Drugs for urinary frequency and incontinence",
+  "brands": [
+   "Detrol"
+  ]
+ },
+ "tolvaptan": {
+  "atc_code": "C03XA",
+  "atc_name": "Vasopressin antagonists",
+  "brands": [
+   "Jynarque",
+   "Samsca"
+  ]
+ },
+ "tramadol": {
+  "atc_code": "N02AX",
+  "atc_name": "Other opioids",
+  "brands": [
+   "ConZip",
+   "Ultram",
+   "Qdolo"
+  ]
+ },
+ "triazolam": {
+  "atc_code": "N05CD",
+  "atc_name": "Benzodiazepine derivatives",
+  "brands": [
+   "Halcion"
+  ]
+ },
+ "trimethoprim": {
+  "atc_code": "J01EA",
+  "atc_name": "Trimethoprim and derivatives",
+  "brands": [
+   "Primsol"
+  ]
+ },
+ "trimipramine": {
+  "atc_code": "N06AA",
+  "atc_name": "Non-selective monoamine reuptake inhibitors",
+  "brands": []
+ },
+ "tucatinib": {
+  "atc_code": "L01EH",
+  "atc_name": "Human epidermal growth factor receptor 2 (HER2) tyrosine kinase inhibitors",
+  "brands": [
+   "Tukysa"
+  ]
+ },
+ "vardenafil": {
+  "atc_code": "G04BE",
+  "atc_name": "Drugs used in erectile dysfunction",
+  "brands": []
+ },
+ "vemurafenib": {
+  "atc_code": "L01EC",
+  "atc_name": "B-Raf serine-threonine kinase (BRAF) inhibitors",
+  "brands": [
+   "Zelboraf"
+  ]
+ },
+ "venetoclax": {
+  "atc_code": "L01XX",
+  "atc_name": "Other antineoplastic agents",
+  "brands": [
+   "Venclexta"
+  ]
+ },
+ "verapamil": {
+  "atc_code": "C08DA",
+  "atc_name": "Phenylalkylamine derivatives",
+  "brands": [
+   "Isoptin",
+   "Calan",
+   "Verelan"
+  ]
+ },
+ "voriconazole": {
+  "atc_code": "J02AC",
+  "atc_name": "Triazole and tetrazole derivatives",
+  "brands": [
+   "Vfend"
+  ]
+ },
+ "warfarin": {
+  "atc_code": "B01AA",
+  "atc_name": "Vitamin K antagonists",
+  "brands": [
+   "Coumadin",
+   "Jantoven"
+  ]
+ },
+ "zanubrutinib": {
+  "atc_code": "L01EL",
+  "atc_name": "Bruton's tyrosine kinase (BTK) inhibitors",
+  "brands": [
+   "Brukinsa"
+  ]
+ },
+ "zileuton": {
+  "atc_code": "",
+  "atc_name": "",
+  "brands": [
+   "Zyflo"
+  ]
+ }
+}

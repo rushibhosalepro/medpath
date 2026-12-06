@@ -21,6 +21,7 @@ import pandas as pd
 import relate
 
 ROOT = Path(__file__).resolve().parents[1]
+DDINTER_LETTERS = set("ABDHLPRV")
 STORE = ROOT / "data" / "medpath.rl"
 DIRECT = ROOT / "data" / "curated" / "direct_interactions.csv"
 OUT = ROOT / "eval" / "results.md"
@@ -36,13 +37,25 @@ def main() -> None:
     db = relate.connect(str(tmp))
 
     kinds = {r["id"]: r["kind"] for r in rows(db, "MATCH (d:Drug) RETURN d.id AS id, d.kind AS kind")}
+    atc = {r["id"]: (r["atc"] or "")[:1] for r in rows(db, "MATCH (d:Drug) RETURN d.id AS id, d.atcCode AS atc")}
+
+    def reachable(pair: frozenset[str]) -> bool:
+        """DDInter's download is split by ATC letter and only offers A, B, D, H, L, P, R and V. A pair
+        is absent from those files when both drugs sit in other classes (for example J and N), so a
+        missing pair is only evidence against the graph when DDInter could have listed it."""
+        letters = {atc.get(i, "") for i in pair}
+        return "" in letters or bool(letters & DDINTER_LETTERS)
+
     pairs = rows(
         db,
-        "MATCH (a:Drug)-[x:INHIBITS|INDUCES]->(e:Enzyme)<-[:SUBSTRATE_OF]-(b:Drug) WHERE a.id <> b.id "
-        "RETURN a.id AS a, b.id AS b, e.name AS enzyme, type(x) AS rel",
+        "MATCH (a:Drug)-[x:INHIBITS|INDUCES]->(e:Enzyme)<-[s:SUBSTRATE_OF]-(b:Drug) WHERE a.id <> b.id AND x.score * s.sensitivityScore >= 3 "
+        "RETURN a.id AS a, b.id AS b, e.name AS enzyme, type(x) AS rel, x.score * s.sensitivityScore AS score",
     )
     predicted: dict[frozenset[str], set[str]] = defaultdict(set)
+    top_score: dict[frozenset[str], int] = defaultdict(int)
     for p in pairs:
+        pair = frozenset((p["a"], p["b"]))
+        top_score[pair] = max(top_score[pair], int(p["score"]))
         predicted[frozenset((p["a"], p["b"]))].add(f"{p['a']} {p['rel'].lower()} {p['enzyme']} (substrate: {p['b']})")
 
     ddinter = pd.read_csv(DIRECT, dtype=str) if DIRECT.exists() else pd.DataFrame(columns=["drug_a", "drug_b", "level"])
@@ -52,6 +65,9 @@ def main() -> None:
     non_drug = {k: v for k, v in predicted.items() if k not in drug_only}
     confirmed = [k for k in drug_only if k in listed]
     missed = [k for k in drug_only if k not in listed]
+    drug_reach = {k: v for k, v in drug_only.items() if reachable(k)}
+    confirmed_reach = [k for k in drug_reach if k in listed]
+    precision_reach = len(confirmed_reach) / len(drug_reach) if drug_reach else 0.0
     precision = len(confirmed) / len(drug_only) if drug_only else 0.0
 
     covered = [k for k in listed if k in predicted]
@@ -59,6 +75,19 @@ def main() -> None:
     serious = {k: lv for k, lv in listed.items() if lv in ("Major", "Moderate")}
     serious_covered = [k for k in serious if k in predicted]
 
+    # Fairer coverage: only pairs where both drugs have at least one CYP edge. The graph cannot explain a
+    # pair when one side has no enzyme data at all.
+    with_cyp = {
+        r["id"]
+        for r in rows(db, "MATCH (d:Drug)-[:SUBSTRATE_OF|INHIBITS|INDUCES]->(:Enzyme) RETURN DISTINCT d.id AS id")
+    }
+    eligible = {k: lv for k, lv in listed.items() if k <= with_cyp}  # both drugs have enzyme data
+    eligible_major = {k: lv for k, lv in eligible.items() if lv == "Major"}
+    eligible_covered = [k for k in eligible if k in predicted]
+    eligible_major_covered = [k for k in eligible_major if k in predicted]
+    # How trustworthy are the strongest predictions?
+    high = [k for k in drug_only if top_score[k] >= 6 and reachable(k)]
+    high_confirmed = [k for k in high if listed.get(k) in ("Major", "Moderate")]
     # Multi-drug patterns possible within the catalog.
     stacks = rows(
         db,
@@ -69,7 +98,7 @@ def main() -> None:
     for r in rows(db, "MATCH (b:Drug)-[:SUBSTRATE_OF]->(e:Enzyme) RETURN b.id AS b, e.name AS e"):
         routes[r["b"]].add(r["e"])
     inhibitors: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))  # enzyme -> drug -> {enzyme}
-    for r in rows(db, "MATCH (x:Drug)-[:INHIBITS]->(e:Enzyme) RETURN x.id AS x, e.name AS e"):
+    for r in rows(db, "MATCH (x:Drug)-[i:INHIBITS]->(e:Enzyme) WHERE i.score >= 2 RETURN x.id AS x, e.name AS e"):
         inhibitors[r["e"]][r["x"]].add(r["e"])
     drug_blocks: dict[str, set[str]] = defaultdict(set)
     for enzyme, by_drug in inhibitors.items():
@@ -91,9 +120,11 @@ def main() -> None:
         "",
         f"Graph: {len(kinds)} items. DDInter pairs between catalog drugs: {len(listed)}.",
         "",
-        "## 1. Precision proxy (drug-drug R1/R2 pairs)",
+        "## 1. Precision proxy (drug-drug R1/R2 pairs at moderate or high severity)",
         f"- Graph-predicted pairs: **{len(drug_only)}**",
         f"- Also listed by DDInter: **{len(confirmed)}** ({precision:.0%})",
+        f"- Restricted to pairs DDInter's download can contain (at least one drug in ATC class A, B, D, H, L, P, R or V): "
+        f"**{len(confirmed_reach)} of {len(drug_reach)}** are listed ({precision_reach:.0%})",
         f"- Not listed by DDInter: {len(missed)}. DDInter is pairwise and may rate a pair differently or omit it, "
         "so these are not necessarily wrong.",
         f"- Pairs involving foods or supplements (DDInter does not cover them): {len(non_drug)}",
@@ -102,6 +133,15 @@ def main() -> None:
         f"- DDInter pairs the graph explains with an enzyme path: **{len(covered)} of {len(listed)}** ({coverage:.0%})",
         f"- Of the Major/Moderate pairs: **{len(serious_covered)} of {len(serious)}**",
         "- The rest are mechanisms outside this CYP-only graph (pharmacodynamic effects, transporters, absorption).",
+        "",
+        f"- Where both drugs have FDA enzyme data: **{len(eligible_covered)} of {len(eligible)}** pairs explained"
+        f" ({len(eligible_covered) / max(len(eligible), 1):.0%})",
+        f"- Of those, the Major pairs: **{len(eligible_major_covered)} of {len(eligible_major)}**"
+        f" ({len(eligible_major_covered) / max(len(eligible_major), 1):.0%})",
+        "",
+        "## 2b. Strongest predictions",
+        f"- High-severity graph predictions between drugs that DDInter could list: **{len(high)}**",
+        f"- DDInter rates **{len(high_confirmed)}** of them Major or Moderate ({len(high_confirmed) / max(len(high), 1):.0%})",
         "",
         "## 3. Patterns no pairwise table expresses",
         f"- R3 stacked-inhibitor groups possible in this catalog (victim, enzyme with 2+ inhibitors): **{len(stacks)}**",
