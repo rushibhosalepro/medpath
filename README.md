@@ -6,9 +6,10 @@
 
 > **Informational only, not medical advice.** No warning does not mean a combination is safe. Ask your pharmacist or doctor.
 
-![Full graph from relate](docs/full-graph.png)
-(complete graph we used for app)
-![The first screen of the demo: the graph with an example list lit up, the verdict above it and the search box on the left](docs/first-screen.png)
+**complete graph relate we used to test our app**
+
+> ![Full graph from relate](docs/full-graph.png)
+> ![The first screen of the demo: the graph with an example list lit up, the verdict above it and the search box on the left](docs/first-screen.png)
 
 ## Use case
 
