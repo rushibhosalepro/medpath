@@ -1,9 +1,10 @@
 import { Bot, Database, Globe } from "lucide-react";
-import type { MechanismEdge } from "@/lib/medpath/contracts";
+import type { MechanismEdge, PairEdge } from "@/lib/medpath/contracts";
+import graphMechanisms from "../../../queries/graph-mechanisms.cypher?raw";
+import graphPairs from "../../../queries/graph-pairs.cypher?raw";
 import r1 from "../../../queries/r1-inhibition.cypher?raw";
 import r4 from "../../../queries/r4-blocked-escape-routes.cypher?raw";
 import { FullGraph, type GraphLayout } from "./FullGraph";
-import { GraphExplorer } from "./GraphExplorer";
 
 const WAYS = [
   {
@@ -31,12 +32,13 @@ const WAYS = [
 
 interface Props {
   edges: MechanismEdge[];
+  pairs: PairEdge[];
   listIds: string[];
   catalogCount: number | null;
   layout: GraphLayout | null;
 }
 
-export function HowRelate({ edges, listIds, catalogCount, layout }: Props) {
+export function HowRelate({ edges, pairs, listIds, catalogCount, layout }: Props) {
   const enzymes = new Set(edges.map((e) => e.enzyme)).size;
   return (
     <section id="relate" aria-labelledby="relate-heading" className="scroll-mt-6 border-t border-border">
@@ -50,11 +52,18 @@ export function HowRelate({ edges, listIds, catalogCount, layout }: Props) {
         </p>
         {layout && edges.length > 0 && (
           <div className="mt-8">
-            <FullGraph edges={edges} layout={layout} listIds={listIds} svgHeight="auto" />
-            <p className="mt-2 text-sm text-muted-foreground">
-              The complete mechanism layer, read from the Relate store. The store also holds{" "}
-              {catalogCount ? "the" : ""} DDInter drug-pair edges and ATC classes, which are not drawn here.
+            <FullGraph edges={edges} pairs={pairs} layout={layout} listIds={listIds} svgHeight="auto" />
+            <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+              The complete graph, read from the Relate store: every medicine, the enzymes that clear or are changed by
+              it, and (in purple) the pairs DDInter lists directly between these medicines. The store holds{" "}
+              {pairs.length.toLocaleString()} such pairs; the rest involve drugs with no enzyme data. Hover a dot to see
+              its connections, or click it to add it to your list.
             </p>
+            <details className="mt-3 rounded-lg border border-border bg-card p-3 text-sm">
+              <summary className="cursor-pointer font-medium">Cypher used to draw it</summary>
+              <pre className="mt-2 overflow-x-auto rounded bg-muted p-3 text-xs">{graphMechanisms.trim()}</pre>
+              <pre className="mt-2 overflow-x-auto rounded bg-muted p-3 text-xs">{graphPairs.trim()}</pre>
+            </details>
           </div>
         )}
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
@@ -110,14 +119,6 @@ export function HowRelate({ edges, listIds, catalogCount, layout }: Props) {
           </div>
         </div>
 
-        {edges.length > 0 && (
-          <div className="mt-14">
-            <h3 className="font-serif text-xl font-bold">Explore the whole graph</h3>
-            <div className="mt-3">
-              <GraphExplorer edges={edges} listIds={listIds} />
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

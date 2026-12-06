@@ -32,3 +32,7 @@ console.log("envelope keys:", Object.keys(r1));
 const g = run(q("graph-mechanisms"));
 console.log("graph-mechanisms rows:", g.rows.length);
 if (g.rows.length < 90) throw new Error("graph-mechanisms returned too few rows");
+
+const pairs = run(q("graph-pairs"));
+console.log("graph-pairs rows:", pairs.rows.length);
+if (pairs.rows.length < 5000) throw new Error("graph-pairs returned too few rows");

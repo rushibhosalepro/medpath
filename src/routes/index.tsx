@@ -8,7 +8,7 @@ import { HowItWorks } from "@/components/medpath/HowItWorks";
 import { HowRelate } from "@/components/medpath/HowRelate";
 import { MedPicker } from "@/components/medpath/MedPicker";
 import { createMedpathClient, type MedpathClient } from "@/lib/medpath/client";
-import type { Finding, MechanismEdge, Medicine } from "@/lib/medpath/contracts";
+import type { Finding, MechanismEdge, Medicine, PairEdge } from "@/lib/medpath/contracts";
 import { DEMO_LISTS } from "@/lib/medpath/demo-lists";
 import { affectedBy, verdictFor } from "@/lib/medpath/say";
 
@@ -78,6 +78,7 @@ function Index() {
   const [analysisError, setAnalysisError] = useState("");
   const [mechanismEdges, setMechanismEdges] = useState<MechanismEdge[]>([]);
   const [layout, setLayout] = useState<GraphLayout | null>(null);
+  const [pairEdges, setPairEdges] = useState<PairEdge[]>([]);
   const [exampleName, setExampleName] = useState<string | null>(null);
   const ticket = useRef(0);
   const loadDemoRef = useRef<(ids: string[], name?: string) => Promise<void>>(async () => undefined);
@@ -93,6 +94,10 @@ function Index() {
           .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
           .then((l: GraphLayout) => setLayout(l))
           .catch((error: Error) => console.error("Could not load the graph layout:", error));
+        client
+          .pairs()
+          .then(setPairEdges)
+          .catch((error: Error) => console.error("Could not load the DDInter pairs:", error));
         client
           .graph()
           .then(setMechanismEdges)
@@ -214,7 +219,7 @@ function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="no-print border-b border-border bg-card">
-        <div className="mx-auto max-w-[1180px] px-4 pb-4 pt-4">
+        <div className="mx-auto max-w-[1400px] px-4 pb-4 pt-4">
           <nav className="flex items-center justify-between text-[15px]">
             <span className="flex items-center gap-2 font-bold tracking-[0.06em] text-primary">
               <Wrench className="size-[17px]" aria-hidden /> MEDPATH
@@ -249,8 +254,8 @@ function Index() {
         </div>
       </header>
 
-      <main id="workspace" className="mx-auto max-w-[1180px] scroll-mt-4 px-4 py-5">
-        <div className="grid items-start gap-8 lg:grid-cols-[400px_minmax(0,1fr)]">
+      <main id="workspace" className="mx-auto max-w-[1400px] scroll-mt-4 px-4 py-5">
+        <div className="grid items-start gap-8 lg:grid-cols-[320px_minmax(0,1fr)]">
           <section
             aria-labelledby="list-heading"
             className="no-print rounded-[14px] border border-border bg-card p-5 lg:sticky lg:top-4"
@@ -481,7 +486,7 @@ function Index() {
       </main>
 
       <HowItWorks />
-      <HowRelate edges={mechanismEdges} listIds={meds.map((m) => m.id)} catalogCount={catalogCount} layout={layout} />
+      <HowRelate edges={mechanismEdges} pairs={pairEdges} listIds={meds.map((m) => m.id)} catalogCount={catalogCount} layout={layout} />
 
       <footer className="no-print border-t border-border bg-card">
         <div className="mx-auto max-w-[1180px] space-y-2 px-4 py-6 text-xs leading-relaxed text-muted-foreground">

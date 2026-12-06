@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { MechanismEdge } from "@/lib/medpath/contracts";
+import type { MechanismEdge, PairEdge } from "@/lib/medpath/contracts";
 
 export interface GraphLayout {
   width: number;
@@ -10,6 +10,8 @@ export interface GraphLayout {
 
 interface Props {
   edges: MechanismEdge[];
+  /** Optional DDInter drug-pair edges, drawn faintly behind the enzyme edges to show how connected the data is. */
+  pairs?: PairEdge[];
   layout: GraphLayout;
   /** Medicine ids on the user's list. Their edges are drawn bold and everything else fades. */
   listIds: string[];
@@ -30,7 +32,7 @@ const KIND_COLOUR = {
 const LABELLED = 26; // always label this many of the best-connected medicines
 
 /** The whole mechanism layer of the Relate graph: every medicine and the enzymes that clear or are changed by it. */
-export function FullGraph({ edges, layout, listIds, onToggle, className, svgHeight = "clamp(380px, calc(100vh - 360px), 700px)" }: Props) {
+export function FullGraph({ edges, pairs, layout, listIds, onToggle, className, svgHeight = "clamp(440px, calc(100vh - 290px), 860px)" }: Props) {
   const [hover, setHover] = useState<string | null>(null);
   const onList = useMemo(() => new Set(listIds), [listIds]);
 
@@ -65,6 +67,10 @@ export function FullGraph({ edges, layout, listIds, onToggle, className, svgHeig
     const y0 = Math.max(0, Math.min(...ys) - 24);
     return { x: x0, y: y0, w: Math.min(layout.width, Math.max(...xs) + 90) - x0, h: Math.min(layout.height, Math.max(...ys) + 28) - y0 };
   }, [layout]);
+  const drawnPairs = useMemo(
+    () => (pairs ?? []).filter((e) => layout.drugs[e.a] && layout.drugs[e.b]),
+    [pairs, layout],
+  );
   const anyList = onList.size > 0;
   const hoverEdges = hover ? edges.filter((e) => e.id === hover || e.enzyme === hover) : [];
   const hovered = new Set(hoverEdges.map((e) => e.id));
@@ -83,6 +89,29 @@ export function FullGraph({ edges, layout, listIds, onToggle, className, svgHeig
         className="w-full rounded-[14px] border border-border bg-card"
         style={{ height: svgHeight }}
       >
+        {drawnPairs.length > 0 && (
+          <g>
+            {drawnPairs.map((e) => {
+              const from = layout.drugs[e.a]!;
+              const to = layout.drugs[e.b]!;
+              const both = onList.has(e.a) && onList.has(e.b);
+              const touch = hover !== null && (e.a === hover || e.b === hover);
+              const base = e.level === "Major" ? 0.11 : e.level === "Moderate" ? 0.06 : 0.035;
+              return (
+                <line
+                  key={`${e.a}|${e.b}`}
+                  x1={from[0]}
+                  y1={from[1]}
+                  x2={to[0]}
+                  y2={to[1]}
+                  stroke="#6d28d9"
+                  strokeWidth={both || touch ? 1.6 : 0.5}
+                  opacity={both || touch ? 0.8 : anyList || hover !== null ? base * 0.4 : base}
+                />
+              );
+            })}
+          </g>
+        )}
         <g>
           {edges.map((e, i) => {
             const from = layout.drugs[e.id];
@@ -172,7 +201,13 @@ export function FullGraph({ edges, layout, listIds, onToggle, className, svgHeig
         <span>
           <b className="text-foreground">{stats.medicines}</b> medicines, supplements and foods &middot;{" "}
           <b className="text-foreground">{stats.enzymes}</b> enzymes &middot;{" "}
-          <b className="text-foreground">{stats.edges}</b> edges
+          <b className="text-foreground">{stats.edges}</b> enzyme edges
+          {drawnPairs.length > 0 && (
+            <>
+              {" "}
+              &middot; <b className="text-foreground">{drawnPairs.length.toLocaleString()}</b> DDInter pairs
+            </>
+          )}
         </span>
         <span className="flex items-center gap-1">
           <i className="inline-block h-0.5 w-5" style={{ background: REL_COLOUR.INHIBITS }} /> blocks
@@ -183,6 +218,11 @@ export function FullGraph({ edges, layout, listIds, onToggle, className, svgHeig
         <span className="flex items-center gap-1">
           <i className="inline-block w-5 border-t-2 border-dashed" style={{ borderColor: REL_COLOUR.SUBSTRATE_OF }} /> cleared by
         </span>
+        {drawnPairs.length > 0 && (
+          <span className="flex items-center gap-1">
+            <i className="inline-block h-0.5 w-5" style={{ background: "#6d28d9", opacity: 0.5 }} /> DDInter pair
+          </span>
+        )}
         <span className="flex items-center gap-1">
           <i className="inline-block size-2 rounded-full" style={{ background: KIND_COLOUR.drug }} /> medicine
           <i className="ml-2 inline-block size-2 rounded-full" style={{ background: KIND_COLOUR.food }} /> food

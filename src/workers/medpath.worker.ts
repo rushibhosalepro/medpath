@@ -3,7 +3,7 @@
 import init, { RelateDb } from "@relate/relate-wasm";
 import wasmUrl from "@relate/relate-wasm/relate_bg.wasm?url";
 
-import type { MechanismEdge, Medicine, WorkerRequest, WorkerResponse } from "../lib/medpath/contracts";
+import type { MechanismEdge, Medicine, PairEdge, WorkerRequest, WorkerResponse } from "../lib/medpath/contracts";
 import { analyzeList, type QuerySet, type RunQuery } from "../lib/medpath/findings";
 import r1 from "../../queries/r1-inhibition.cypher?raw";
 import r2 from "../../queries/r2-induction.cypher?raw";
@@ -12,6 +12,7 @@ import r4 from "../../queries/r4-blocked-escape-routes.cypher?raw";
 import r5 from "../../queries/r5-direct-interaction.cypher?raw";
 import alternatives from "../../queries/safer-alternatives.cypher?raw";
 import graphMechanisms from "../../queries/graph-mechanisms.cypher?raw";
+import graphPairs from "../../queries/graph-pairs.cypher?raw";
 import searchMedicines from "../../queries/search-medicines.cypher?raw";
 import setMedList from "../../queries/set-med-list.cypher?raw";
 import writeMedList from "../../queries/write-med-list.cypher?raw";
@@ -58,6 +59,8 @@ ctx.onmessage = (event: MessageEvent<WorkerRequest>) => {
       post({ type: "search-results", requestId: message.requestId, suggestions });
     } else if (message.type === "graph") {
       post({ type: "graph", requestId: message.requestId, edges: run(graphMechanisms) as MechanismEdge[] });
+    } else if (message.type === "pairs") {
+      post({ type: "pairs", requestId: message.requestId, pairs: run(graphPairs) as PairEdge[] });
     } else if (message.type === "analyze") {
       post({ type: "findings", requestId: message.requestId, findings: analyzeList(run, queries, message.ids) });
     }

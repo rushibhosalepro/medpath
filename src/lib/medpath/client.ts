@@ -1,10 +1,11 @@
-import type { Finding, MechanismEdge, Medicine, WorkerRequest, WorkerResponse } from "./contracts";
+import type { Finding, MechanismEdge, Medicine, PairEdge, WorkerRequest, WorkerResponse } from "./contracts";
 
 export interface MedpathClient {
   ready: Promise<{ catalogCount: number; edgeCount: number }>;
   search(query: string): Promise<Medicine[]>;
   analyze(ids: string[]): Promise<Finding[]>;
   graph(): Promise<MechanismEdge[]>;
+  pairs(): Promise<PairEdge[]>;
   terminate(): void;
 }
 
@@ -34,7 +35,11 @@ export function createMedpathClient(): MedpathClient {
       pending
         .get(message.requestId)
         ?.resolve(
-          message.type === "findings" ? message.findings : message.type === "graph" ? message.edges : message.suggestions,
+          message.type === "findings" ? message.findings : message.type === "graph"
+            ? message.edges
+            : message.type === "pairs"
+              ? message.pairs
+              : message.suggestions,
         );
       pending.delete(message.requestId);
     }
@@ -58,6 +63,7 @@ export function createMedpathClient(): MedpathClient {
     search: (query) => send<Medicine[]>((requestId) => ({ type: "search", requestId, query })),
     analyze: (ids) => send<Finding[]>((requestId) => ({ type: "analyze", requestId, ids })),
     graph: () => send<MechanismEdge[]>((requestId) => ({ type: "graph", requestId })),
+    pairs: () => send<PairEdge[]>((requestId) => ({ type: "pairs", requestId })),
     terminate: () => worker.terminate(),
   };
 }
