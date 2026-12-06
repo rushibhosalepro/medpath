@@ -10,7 +10,11 @@ Open the demo and the graph is already on screen, with a blood-thinner example l
 
 ![The complete MedPath graph in Relate: 188 medicines, supplements and foods around the 7 liver enzymes that clear them, joined by 272 FDA and drug-label edges and 4,764 DDInter drug pairs](docs/graph.png)
 
-This is the whole mechanism layer of the Relate store `data/medpath.rl`, drawn by the app from the same data. Each dot is a medicine, supplement or food. Each of the 7 pills is a liver enzyme. A red line means the item **blocks** the enzyme, an amber line means it **speeds it up**, and a dashed line means the enzyme **clears** the item. Two medicines are risky together when a path joins them through an enzyme. The purple haze is the 4,764 DDInter drug-pair edges between these medicines (the store holds 5,538 in total, and the rest involve drugs with no enzyme data). ATC classes are stored too but not drawn.
+The `/graph` page as a visitor sees it:
+
+![The /graph page with its heading, the complete graph and the legend](docs/graph-page.png)
+
+This is the complete graph from the Relate store `data/medpath.rl`, drawn by the app on its own page (`/graph`, linked from the header) so the main page stays fast. It reads straight from Relate in the browser. Each dot is a medicine, supplement or food. Each of the 7 pills is a liver enzyme. A red line means the item **blocks** the enzyme, an amber line means it **speeds it up**, and a dashed line means the enzyme **clears** the item. Two medicines are risky together when a path joins them through an enzyme. The purple haze is the 4,764 DDInter drug-pair edges between these medicines (the store holds 5,538 in total, and the rest involve drugs with no enzyme data). ATC classes are stored too but not drawn.
 
 In the demo this graph is the first thing you see, and clicking a dot adds that medicine to your list. With a list, its edges light up:
 

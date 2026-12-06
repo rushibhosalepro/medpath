@@ -71,6 +71,27 @@ export function FullGraph({ edges, pairs, layout, listIds, onToggle, className, 
     () => (pairs ?? []).filter((e) => layout.drugs[e.a] && layout.drugs[e.b]),
     [pairs, layout],
   );
+  const pairPaths = useMemo(() => {
+    const out = { Major: "", Moderate: "", Minor: "" };
+    for (const e of drawnPairs) {
+      const from = layout.drugs[e.a]!;
+      const to = layout.drugs[e.b]!;
+      out[e.level] += `M${from[0]} ${from[1]}L${to[0]} ${to[1]}`;
+    }
+    return out;
+  }, [drawnPairs, layout]);
+  const pairHighlight = useMemo(() => {
+    let d = "";
+    for (const e of drawnPairs) {
+      const both = onList.has(e.a) && onList.has(e.b);
+      const touch = hover !== null && (e.a === hover || e.b === hover);
+      if (!both && !touch) continue;
+      const from = layout.drugs[e.a]!;
+      const to = layout.drugs[e.b]!;
+      d += `M${from[0]} ${from[1]}L${to[0]} ${to[1]}`;
+    }
+    return d;
+  }, [drawnPairs, layout, onList, hover]);
   const anyList = onList.size > 0;
   const hoverEdges = hover ? edges.filter((e) => e.id === hover || e.enzyme === hover) : [];
   const hovered = new Set(hoverEdges.map((e) => e.id));
@@ -90,26 +111,18 @@ export function FullGraph({ edges, pairs, layout, listIds, onToggle, className, 
         style={{ height: svgHeight }}
       >
         {drawnPairs.length > 0 && (
-          <g>
-            {drawnPairs.map((e) => {
-              const from = layout.drugs[e.a]!;
-              const to = layout.drugs[e.b]!;
-              const both = onList.has(e.a) && onList.has(e.b);
-              const touch = hover !== null && (e.a === hover || e.b === hover);
-              const base = e.level === "Major" ? 0.11 : e.level === "Moderate" ? 0.06 : 0.035;
-              return (
-                <line
-                  key={`${e.a}|${e.b}`}
-                  x1={from[0]}
-                  y1={from[1]}
-                  x2={to[0]}
-                  y2={to[1]}
-                  stroke="#6d28d9"
-                  strokeWidth={both || touch ? 1.6 : 0.5}
-                  opacity={both || touch ? 0.8 : anyList || hover !== null ? base * 0.4 : base}
-                />
-              );
-            })}
+          <g fill="none" stroke="#6d28d9" strokeWidth={0.5}>
+            {/* One path per severity instead of thousands of <line> elements: the page stays fast. */}
+            {(["Minor", "Moderate", "Major"] as const).map((level) => (
+              <path
+                key={level}
+                d={pairPaths[level]}
+                opacity={(level === "Major" ? 0.17 : level === "Moderate" ? 0.1 : 0.055) * (anyList || hover !== null ? 0.4 : 1)}
+              />
+            ))}
+            {pairHighlight.length > 0 && (
+              <path d={pairHighlight} strokeWidth={1.6} opacity={0.8} />
+            )}
           </g>
         )}
         <g>

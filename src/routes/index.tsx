@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle, Loader2, Plus, Printer, RotateCcw, ShieldCheck, Wrench, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Disclaimer } from "@/components/medpath/Disclaimer";
@@ -8,7 +8,7 @@ import { HowItWorks } from "@/components/medpath/HowItWorks";
 import { HowRelate } from "@/components/medpath/HowRelate";
 import { MedPicker } from "@/components/medpath/MedPicker";
 import { createMedpathClient, type MedpathClient } from "@/lib/medpath/client";
-import type { Finding, MechanismEdge, Medicine, PairEdge } from "@/lib/medpath/contracts";
+import type { Finding, MechanismEdge, Medicine } from "@/lib/medpath/contracts";
 import { DEMO_LISTS } from "@/lib/medpath/demo-lists";
 import { affectedBy, verdictFor } from "@/lib/medpath/say";
 
@@ -78,7 +78,6 @@ function Index() {
   const [analysisError, setAnalysisError] = useState("");
   const [mechanismEdges, setMechanismEdges] = useState<MechanismEdge[]>([]);
   const [layout, setLayout] = useState<GraphLayout | null>(null);
-  const [pairEdges, setPairEdges] = useState<PairEdge[]>([]);
   const [exampleName, setExampleName] = useState<string | null>(null);
   const ticket = useRef(0);
   const loadDemoRef = useRef<(ids: string[], name?: string) => Promise<void>>(async () => undefined);
@@ -94,10 +93,6 @@ function Index() {
           .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
           .then((l: GraphLayout) => setLayout(l))
           .catch((error: Error) => console.error("Could not load the graph layout:", error));
-        client
-          .pairs()
-          .then(setPairEdges)
-          .catch((error: Error) => console.error("Could not load the DDInter pairs:", error));
         client
           .graph()
           .then(setMechanismEdges)
@@ -231,6 +226,9 @@ function Index() {
               <a href="#relate" className="hover:text-foreground">
                 How we use Relate
               </a>
+              <Link to="/graph" className="hover:text-foreground">
+                Complete graph
+              </Link>
             </span>
           </nav>
           <h1 className="mt-3 font-serif text-[26px] font-bold leading-tight sm:text-[34px]">
@@ -383,7 +381,7 @@ function Index() {
               )}
               <p className="mt-2 text-sm text-muted-foreground">
                 The graph MedPath reasons over, stored in Relate. Click any dot to add it to your list and its edges
-                light up. The answer is right below.
+                light up. The answer is right below. <Link to="/graph" className="font-semibold text-primary underline underline-offset-2">See the complete graph with every DDInter pair</Link>.
               </p>
             </div>
             <div aria-live="polite" className="mt-6">
@@ -486,7 +484,7 @@ function Index() {
       </main>
 
       <HowItWorks />
-      <HowRelate edges={mechanismEdges} pairs={pairEdges} listIds={meds.map((m) => m.id)} catalogCount={catalogCount} layout={layout} />
+      <HowRelate edges={mechanismEdges} catalogCount={catalogCount} />
 
       <footer className="no-print border-t border-border bg-card">
         <div className="mx-auto max-w-[1180px] space-y-2 px-4 py-6 text-xs leading-relaxed text-muted-foreground">

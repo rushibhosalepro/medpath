@@ -1,10 +1,8 @@
-import { Bot, Database, Globe } from "lucide-react";
-import type { MechanismEdge, PairEdge } from "@/lib/medpath/contracts";
-import graphMechanisms from "../../../queries/graph-mechanisms.cypher?raw";
-import graphPairs from "../../../queries/graph-pairs.cypher?raw";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Bot, Database, Globe } from "lucide-react";
+import type { MechanismEdge } from "@/lib/medpath/contracts";
 import r1 from "../../../queries/r1-inhibition.cypher?raw";
 import r4 from "../../../queries/r4-blocked-escape-routes.cypher?raw";
-import { FullGraph, type GraphLayout } from "./FullGraph";
 
 const WAYS = [
   {
@@ -32,13 +30,10 @@ const WAYS = [
 
 interface Props {
   edges: MechanismEdge[];
-  pairs: PairEdge[];
-  listIds: string[];
   catalogCount: number | null;
-  layout: GraphLayout | null;
 }
 
-export function HowRelate({ edges, pairs, listIds, catalogCount, layout }: Props) {
+export function HowRelate({ edges, catalogCount }: Props) {
   const enzymes = new Set(edges.map((e) => e.enzyme)).size;
   return (
     <section id="relate" aria-labelledby="relate-heading" className="scroll-mt-6 border-t border-border">
@@ -50,22 +45,26 @@ export function HowRelate({ edges, pairs, listIds, catalogCount, layout }: Props
           The graph is the product, not a decoration. Every warning is a path that a Cypher query returns, and the
           same graph is reachable three ways.
         </p>
-        {layout && edges.length > 0 && (
-          <div className="mt-8">
-            <FullGraph edges={edges} pairs={pairs} layout={layout} listIds={listIds} svgHeight="auto" />
-            <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-              The complete graph, read from the Relate store: every medicine, the enzymes that clear or are changed by
-              it, and (in purple) the pairs DDInter lists directly between these medicines. The store holds{" "}
-              {pairs.length.toLocaleString()} such pairs; the rest involve drugs with no enzyme data. Hover a dot to see
-              its connections, or click it to add it to your list.
-            </p>
-            <details className="mt-3 rounded-lg border border-border bg-card p-3 text-sm">
-              <summary className="cursor-pointer font-medium">Cypher used to draw it</summary>
-              <pre className="mt-2 overflow-x-auto rounded bg-muted p-3 text-xs">{graphMechanisms.trim()}</pre>
-              <pre className="mt-2 overflow-x-auto rounded bg-muted p-3 text-xs">{graphPairs.trim()}</pre>
-            </details>
-          </div>
-        )}
+        <Link
+          to="/graph"
+          className="group mt-8 block overflow-hidden rounded-[14px] border border-border bg-card hover:border-primary"
+        >
+          <img
+            src="/graph-complete.png"
+            alt="The complete MedPath graph: medicines around seven liver enzymes, with every DDInter pair drawn in purple"
+            loading="lazy"
+            className="max-h-[420px] w-full object-cover object-top"
+          />
+          <span className="flex items-center justify-between gap-3 border-t border-border px-5 py-3 text-[15px] font-bold">
+            <span>
+              See the complete graph
+              <span className="ml-2 font-normal text-muted-foreground">
+                every medicine, enzyme and DDInter pair, on its own page
+              </span>
+            </span>
+            <ArrowRight className="size-5 text-primary transition-transform group-hover:translate-x-1" aria-hidden />
+          </span>
+        </Link>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {WAYS.map((way) => (
             <li key={way.title} className="flex flex-col rounded-[14px] border border-border bg-card p-5">
